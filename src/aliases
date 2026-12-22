@@ -297,6 +297,9 @@ mimetypes/text-vnd.typst mimetypes/x-office-document
 mimetypes/application-x-rss+xml mimetypes/application-rss+xml
 mimetypes/application-atom+xml mimetypes/application-rss+xml
 mimetypes/text-x-diff mimetypes/text-x-patch
+apps/libreoffice-startcenter apps/tare-libreoffice
+apps/libreoffice-main apps/tare-libreoffice
+apps/org.libreoffice.LibreOffice apps/tare-libreoffice
 apps/org.libreoffice.LibreOffice.writer apps/libreoffice-writer
 apps/org.libreoffice.LibreOffice.calc apps/libreoffice-calc
 apps/org.libreoffice.LibreOffice.impress apps/libreoffice-impress

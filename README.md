@@ -1,6 +1,6 @@
 # Tare theme
 
-The icons of [Tare](https://github.com/tare-OS/tare), a GNOME desktop on Debian: graphite drawings with one colour, which is GNOME's accent colour. Choose another accent in **Settings › Appearance** and the icons and the folders take it.
+The icons of [Tare](https://github.com/tare-OS/tare), a GNOME desktop on Debian: graphite drawings with one colour, in a version for each of GNOME's accent colours. GNOME does not colour an app's icon itself, so the icons follow the accent only where something changes the theme with it: Tare's theme service does, and on another desktop you change it yourself (see [Install](#install)).
 
 There is one icon theme for each of GNOME's nine accents, `Tare-blue` to `Tare-yellow`. Each has Tare's own drawings and nothing else; every other icon is Adwaita's, GNOME's own theme, which each of them inherits. There is also one pointer theme, `Tare`: the mouse pointer in the same graphite, with a light edge, whatever the accent is.
 
@@ -12,7 +12,7 @@ There is one icon theme for each of GNOME's nine accents, `Tare-blue` to `Tare-y
 | Software | `org.gnome.Software` |
 | Settings | `org.gnome.Settings` |
 | Extension Manager | `com.mattjakeman.ExtensionManager` |
-| LibreOffice | `tare-libreoffice`, the name Tare gives LibreOffice's launcher |
+| LibreOffice | `tare-libreoffice`, the name Tare gives LibreOffice's launcher, and LibreOffice's own names for it: `libreoffice-startcenter`, `libreoffice-main` and the Flatpak's `org.libreoffice.LibreOffice` |
 | USB drive | `drive-removable-media`, `drive-removable-media-usb`, `media-removable`, `drive-harddisk-usb` |
 | Recycle bin, empty and full | `user-trash`, `user-trash-full` |
 | 30 GNOME apps | Terminal, Text Editor, Calculator, Calendar, Clocks, Weather, Maps, Contacts, Image Viewer, Document Viewer, Video Player, Music, Disks, System Monitor, Screenshot, Help, Camera, Connections, Disk Usage Analyzer, Document Scanner, Archive Manager, Fonts, Logs, Passwords and Keys, Sound Recorder, Characters, Extensions, Tour, Tweaks and Evolution, each under its app's own name (`org.gnome.Calculator` and so on) |
@@ -33,7 +33,7 @@ The folders are not in this repository or in a release. They are Adwaita's drawi
 
 ## Install
 
-Tare installs the theme by itself. On another GNOME desktop, take `tare-theme-VERSION.tar.gz` from a [release](https://github.com/tare-OS/tare-theme/releases) and:
+Take `tare-theme-VERSION.tar.gz` from a [release](https://github.com/tare-OS/tare-theme/releases) and:
 
 ```sh
 mkdir -p ~/.local/share/icons
@@ -43,7 +43,7 @@ gsettings set org.gnome.desktop.interface icon-theme Tare-yellow
 gsettings set org.gnome.desktop.interface cursor-theme Tare
 ```
 
-Use the theme of your accent in the line of the icon theme. Outside Tare nothing changes the theme when you change the accent: set the other one yourself. Run `folders` again after an update of Adwaita.
+Use the theme of your accent in the line of the icon theme. On Tare, the theme service then changes it whenever you choose another accent in **Settings › Appearance**. On another desktop nothing does: set the other one yourself. Run `folders` again after an update of Adwaita.
 
 ## Build
 
