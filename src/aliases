@@ -155,6 +155,11 @@ mimetypes/image-x-compressed-xcf mimetypes/image-x-xcf
 mimetypes/application-archive mimetypes/application-x-archive
 mimetypes/application-x-compress mimetypes/application-x-archive
 mimetypes/gnome-package mimetypes/application-x-archive
+mimetypes/application-x-deb mimetypes/application-vnd.debian.binary-package
+mimetypes/application-x-debian-package mimetypes/application-vnd.debian.binary-package
+mimetypes/application-vnd.flatpak.ref mimetypes/application-vnd.flatpak
+mimetypes/application-vnd.flatpak.repo mimetypes/x-package-repository
+mimetypes/application-apk mimetypes/application-vnd.android.package-archive
 mimetypes/text-plain mimetypes/text-x-generic
 mimetypes/text-x-plain mimetypes/text-x-generic
 mimetypes/audio-e-melody mimetypes/text-x-lilypond
