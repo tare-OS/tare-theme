@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#000" flood-opacity="0.32"/></filter><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="114"><stop offset="0" stop-color="#77757e"/><stop offset="1" stop-color="#3d3846"/></linearGradient><linearGradient id="b" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="108"><stop offset="0" stop-color="#ffe189"/><stop offset="1" stop-color="#e5a50a"/></linearGradient><linearGradient id="c" gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="114"><stop offset="0" stop-color="#c0bfbc"/><stop offset="1" stop-color="#77757e"/></linearGradient></defs>
+<path d="M42 58V42a22 22 0 0 1 44 0V58" fill="none" stroke="#9a9996" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" /><g filter="url(#sh)"><rect x="24" y="54" width="80" height="60" rx="12" fill="url(#g)" /></g><circle cx="64" cy="78" r="9.5" fill="url(#b)" /><path d="M60 82H68L71 100H57Z" fill="#e5a50a" />
+</svg>

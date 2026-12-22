@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The app icon of LibreOffice Draw, from LibreOffice's source (https://git.libreoffice.org/core). Copyright 2000, 2010
+     Oracle and/or its affiliates, and LibreOffice contributors and/or their affiliates. Changed for Tare on
+     2026-12-22: the page in grey with the app's colour on its corner only, the sign larger with one part in
+     Tare's accent, and the whole drawn smaller with a shadow under it. See NOTICE.
+     This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL
+     was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#000" flood-opacity="0.32"/></filter></defs>
+<g filter="url(#sh)"><svg x="12" y="12" width="104" height="104" viewBox="0 0 32 32" fill-rule="evenodd"><linearGradient id="m" x1="4" x2="28" y1="31" y2="1" gradientUnits="userSpaceOnUse"><stop stop-color="#3d3846" offset="0"/><stop stop-color="#77757e" offset="1"/></linearGradient><path d="m7 0c-2.216 0-4 1.784-4 4v24c0 2.216 1.784 4 4 4h18c2.216 0 4-1.784 4-4v-16l-12-12h-10z" fill="url(#m)"/><path d="M20 0l9 9V0z" fill="#fffb57"/><path d="m3 27v1c0 2.216 1.784 4 4 4h18c2.216 0 4-1.784 4-4v-1c0 2.216-1.784 4-4 4h-18c-2.216 0-4-1.784-4-4z" fill-opacity=".2"/><path d="m20 0h1.4l7.6 7.6v1.4z" fill-opacity=".2"/><g transform="translate(16 19) scale(1.280) translate(-16 -19)"><g><circle cx="12" cy="17" r="4" fill="#fafafa"/><path d="m18 15c-0.554 0-1 0.446-1 1v5c0 0.554 0.446 1 1 1h5c0.554 0 1-0.446 1-1v-5c0-0.554-0.446-1-1-1h-5zm0 1h5v5h-5v-5z" fill="#fafafa"/><path transform="translate(.50015)" d="m14.5 16.866 4.1962 7.268a0.57735 0.57735 120 0 1-0.5 0.86602h-8.3923a0.57735 0.57735 60 0 1-0.5-0.86603l4.1962-7.2679a0.57735 0.57735 1.5352e-6 0 1 1 0z" fill="#e5a50a"/></g></g></svg></g>
+</svg>
