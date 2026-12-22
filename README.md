@@ -12,7 +12,7 @@ There is one icon theme for each of GNOME's nine accents, `Tare-blue` to `Tare-y
 | Software | `org.gnome.Software` |
 | Settings | `org.gnome.Settings` |
 | Extension Manager | `com.mattjakeman.ExtensionManager` |
-| LibreOffice | `tare-libreoffice`, the name Tare gives LibreOffice's launcher |
+| LibreOffice | `tare-libreoffice`, the name Tare gives LibreOffice's launcher, and LibreOffice's own names for it: `libreoffice-startcenter`, `libreoffice-main` and the Flatpak's `org.libreoffice.LibreOffice` |
 | USB drive | `drive-removable-media`, `drive-removable-media-usb`, `media-removable`, `drive-harddisk-usb` |
 | Recycle bin, empty and full | `user-trash`, `user-trash-full` |
 | 30 GNOME apps | Terminal, Text Editor, Calculator, Calendar, Clocks, Weather, Maps, Contacts, Image Viewer, Document Viewer, Video Player, Music, Disks, System Monitor, Screenshot, Help, Camera, Connections, Disk Usage Analyzer, Document Scanner, Archive Manager, Fonts, Logs, Passwords and Keys, Sound Recorder, Characters, Extensions, Tour, Tweaks and Evolution, each under its app's own name (`org.gnome.Calculator` and so on) |
