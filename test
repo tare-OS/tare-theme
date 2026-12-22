@@ -115,7 +115,7 @@ bash src/build "$out" >/dev/null
 [[ $(sha256sum <"$archive") == "$before" ]]
 pass 'the archive of a release'
 
-# The pointer theme: Adwaita's 35 shapes and 16 older ones as XCursor files, the other names of a shape as links,
+# The pointer theme: Adwaita's 35 shapes and 16 older ones as Xcursor files, the other names of a shape as links,
 # none of them broken, with Adwaita behind it.
 pointer=$dir/unpacked/Tare
 [[ $(find "$pointer/cursors" -type f | wc -l) == 51 && $(find "$pointer/cursors" -type l | wc -l) == 99 ]]
@@ -124,12 +124,34 @@ for shape in "$pointer"/cursors/*; do
 	[[ $(head -c 4 "$shape") == Xcur ]]
 done
 [[ $(readlink "$pointer/cursors/left_ptr") == default && $(readlink "$pointer/cursors/xterm") == text ]]
+# The same shapes and names as SVG, which GNOME Shell 51 and later draw: a folder for each, with metadata.json for its
+# pictures and the point that clicks. These are all the names the Shell asks for; without one it draws its own.
+[[ $(find "$pointer/cursors_scalable" -mindepth 1 -maxdepth 1 -type d | wc -l) == 51 ]]
+diff -u <(cd "$pointer/cursors" && find . -type l -printf '%f %l\n' | sort) \
+	<(cd "$pointer/cursors_scalable" && find . -type l -printf '%f %l\n' | sort)
+for shape in default context-menu help pointer progress wait cell crosshair text vertical-text alias copy \
+	move no-drop not-allowed grab grabbing e-resize n-resize ne-resize nw-resize s-resize se-resize sw-resize \
+	w-resize ew-resize ns-resize nesw-resize nwse-resize col-resize row-resize all-scroll zoom-in zoom-out dnd-ask all-resize; do
+	[[ -s $pointer/cursors_scalable/$shape/metadata.json ]]
+done
+python3 - "$pointer/cursors_scalable" <<'EOF'
+import json, os, sys, xml.dom.minidom
+for shape in sorted(os.listdir(sys.argv[1])):
+    folder = os.path.join(sys.argv[1], shape)
+    frames = json.load(open(f"{folder}/metadata.json"))
+    assert sorted(os.listdir(folder)) == sorted(["metadata.json"] + [frame["filename"] for frame in frames]), shape
+    assert len(frames) == 1 or all(frame["delay"] > 0 for frame in frames), shape
+    for frame in frames:
+        assert frame["nominal_size"] == 24 and 0 <= frame["hotspot_x"] < 24 and 0 <= frame["hotspot_y"] < 24, shape
+        assert xml.dom.minidom.parse(f"{folder}/{frame['filename']}").documentElement.getAttribute("width") == "24", shape
+EOF
 grep -Fqx 'Inherits=Adwaita' "$pointer/index.theme"
 grep -Fqx "X-Tare-Version=$version" "$pointer/index.theme"
-# The files kept in pointer/ are what src/pointer draws now, checked where there is the library to draw them.
+# The files kept in pointer/ and pointer-scalable/ are what src/pointer draws now, checked where there is the library to draw them.
 if python3 -c 'import cairo' 2>/dev/null; then
 	python3 src/pointer "$dir/drawn"
-	diff -r --no-dereference pointer "$dir/drawn"
+	diff -r --no-dereference pointer "$dir/drawn/pointer"
+	diff -r --no-dereference pointer-scalable "$dir/drawn/pointer-scalable"
 	pass 'the pointer, as src/pointer draws it'
 else
 	pass 'the pointer (not drawn again: no python3-cairo here)'

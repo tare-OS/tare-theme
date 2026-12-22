@@ -63,9 +63,11 @@ while read -r accent base light dark _; do
 done <src/shades
 cp src/folders src/shades "$out/"
 
-# The pointer is one theme, Tare, whatever the accent is. Its files are in pointer/, as src/pointer drew them.
+# The pointer is one theme, Tare, whatever the accent is. Its files are in pointer/ and, as
+# SVG for GNOME Shell 51 and later, in pointer-scalable/, as src/pointer drew them.
 mkdir -p "$out/Tare"
 cp -a pointer "$out/Tare/cursors"
+cp -a pointer-scalable "$out/Tare/cursors_scalable"
 cp LICENSE "$out/Tare/"
 cat >"$out/Tare/index.theme" <<EOF
 [Icon Theme]

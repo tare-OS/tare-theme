@@ -25,7 +25,7 @@ There is one icon theme for each of GNOME's nine accents, `Tare-blue` to `Tare-y
 | 27 devices | Adwaita's names (`computer`, `drive-harddisk`, `printer`, `input-keyboard`, `phone` and so on), and `computer-laptop`, `drive-harddisk-solidstate`, `audio-speakers`, `network-wired`, `media-floppy` and `multimedia-player` |
 | Network and server | `network-workgroup`, `preferences-system-network`, `network-server` |
 | Signs | `dialog-error`, `dialog-warning`, `dialog-information`, `dialog-question`, the picture of a user who has none (`avatar-default`) and of an image that is missing (`image-missing`) |
-| Pointer | The theme `Tare`: the 35 shapes of Adwaita's pointer under the same names, 16 more that older programs ask for (pencil, colour picker, single arrows, tees, corners), and 99 other names for them, the old X11, Qt and KDE ones included |
+| Pointer | The theme `Tare`: the 35 shapes of Adwaita's pointer under the same names, 16 more that older programs ask for (pencil, colour picker, single arrows, tees, corners), and 99 other names for them, the old X11, Qt and KDE ones included. Each is there as SVG, which GNOME 51 and later draw, and as an Xcursor file, for X11 programs and older versions of GNOME |
 | Small sizes | The kinds of file, the devices, the bin, network, server and Tare's mark are drawn a second time on a 16 by 16 grid, flat and simpler. A theme shows those up to 28 pixels |
 | Folders | Adwaita's own drawings, in the accent's colour |
 
@@ -43,7 +43,16 @@ gsettings set org.gnome.desktop.interface icon-theme Tare-yellow
 gsettings set org.gnome.desktop.interface cursor-theme Tare
 ```
 
-Use the theme of your accent in the line of the icon theme. On Tare, the theme service then changes it whenever you choose another accent in **Settings › Appearance**. On another desktop nothing does: set the other one yourself. Run `folders` again after an update of Adwaita.
+Use the theme of your accent in the line of the icon theme. On Tare, the theme service then changes it whenever you choose another accent in **Settings › Appearance**. On another desktop nothing does: set the other one yourself.
+
+X11 programs may not look for a pointer in `~/.local/share/icons`. If they show another one, give them a link, and start them again:
+
+```sh
+mkdir -p ~/.icons
+ln -s ~/.local/share/icons/Tare ~/.icons/Tare
+```
+
+Run `folders` again after an update of Adwaita.
 
 ## Build
 
@@ -53,7 +62,7 @@ Use the theme of your accent in the line of the icon theme. On Tare, the theme s
 - `src/shades` has, for each accent, the three colours that take the place of the brass, and the five that take the place of Adwaita's blues in the folders.
 - `small/` has the small drawings, 16 by 16, with the same three colours. Each has the name of a drawing in `icons/` and is its small size, never an icon of its own.
 - `src/aliases` has the other names a drawing is installed under: older names of the same app, and the names of the file types that share a drawing.
-- `pointer/` has the pointer's files as `src/pointer` drew them. They are kept here so that the build needs no drawing library; after a change to `src/pointer`, run it again (it needs python3-cairo) and `make test` says whether `pointer/` is what it draws.
+- `pointer/` has the pointer's Xcursor files and `pointer-scalable/` the same shapes as SVG, both as `src/pointer` drew them. They are kept here so that the build needs no drawing library; after a change to `src/pointer`, run it again (it needs python3-cairo) and `make test` says whether the two folders are what it draws.
 - `VERSION` has the version, which each theme states in its `index.theme`. It says `dev` here: the release workflow writes the version of the release branch in it before it builds, so nothing is bumped by hand.
 
 A new drawing is a 128 by 128 SVG in the folder of its kind (`icons/apps`, `icons/categories`, `icons/devices`, `icons/mimetypes`, `icons/places`, `icons/status`), named as the icon it stands for, with no colour but those three and greys (LibreOffice's six are the one exception: the corner of the page keeps the app's colour, which says which app it is). Draw it yourself: a drawing taken from another project brings that project's licence with it, and then needs a note in the file (inside the `<svg>`, since GTK 3 does not show an icon with a long comment before it), an entry in `NOTICE` and the licence's text in `licenses/`, which `make test` checks. An icon that is often shown small (in a list of files, say) should have a 16 by 16 drawing of the same name in `small/` too; only `devices`, `mimetypes` and `places` have small drawings so far, and another kind needs its folder added to the theme file in `src/build`. `make test` builds the themes and checks them, and `make check` lints the scripts (shellcheck, shfmt).
