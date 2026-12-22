@@ -1,0 +1,151 @@
+#!/usr/bin/env bash
+# The tests of the build and of the folders script: bash test. Each check is a bare command; the first that fails
+# stops the run and says its line.
+set -Eeuo pipefail
+cd "$(dirname "$0")"
+
+dir=$(mktemp -d)
+trap 'rm -rf "$dir"' EXIT
+trap 'echo "test: failed at line $LINENO: $BASH_COMMAND" >&2' ERR
+pass() { echo " [  OK  ] $1"; }
+
+version=$(<VERSION)
+out=$dir/dist
+bash src/build "$out" >/dev/null
+
+# Nine themes, each with the same files.
+diff -u <(printf '%s\n' Tare-{blue,green,orange,pink,purple,red,slate,teal,yellow}) <(cd "$out" && LC_ALL=C ls -d Tare-*)
+# A theme has its own file, each drawing under its name, and each other name of one.
+diff -u <(cd "$out/Tare-teal" && find . -type f -o -type l | LC_ALL=C sort) <({
+	printf './%s\n' index.theme LICENSE NOTICE licenses/GPL-2.0.txt licenses/GPL-3.0.txt licenses/MPL-2.0.txt
+	printf './scalable/%s\n' icons/*/*.svg | sed 's#/icons/#/#'
+	printf './%s\n' small/*/*.svg
+	sed 's#^\([^ ]*\) .*#./scalable/\1.svg#' src/aliases
+	while read -r name drawing; do
+		if [[ -e small/$drawing.svg && -d small/${name%/*} ]]; then echo "./small/$name.svg"; fi
+	done <src/aliases
+} | LC_ALL=C sort)
+[[ -f $out/Tare-teal/scalable/apps/org.gnome.Nautilus.svg && -L $out/Tare-teal/scalable/apps/system-file-manager.svg ]]
+for theme in "$out"/Tare-*; do
+	diff -u <(cd "$out/Tare-teal" && find . | LC_ALL=C sort) <(cd "$theme" && find . | LC_ALL=C sort)
+done
+pass 'nine themes with the same files'
+
+# A drawing that is not Tare's own says so, NOTICE names it and no other, and a theme has the text of each licence
+# that NOTICE gives.
+diff -u <(grep -l 'See NOTICE' icons/*/*.svg small/*/*.svg | LC_ALL=C sort) <(grep -oE '^(icons|small)/[^ ]+\.svg$' NOTICE | LC_ALL=C sort)
+[[ $(grep -c '^icons/' NOTICE) -eq 8 ]]
+while read -r text; do
+	cmp "$text" "$out/Tare-pink/$text"
+done < <(grep -oE 'licenses/[^ ]+\.txt' NOTICE)
+cmp NOTICE "$out/Tare-pink/NOTICE"
+cmp LICENSE "$out/Tare-pink/LICENSE"
+grep -q 'GPL-3.0-or-later' "$out/Tare-pink/scalable/apps/org.gnome.Epiphany.svg"
+grep -q 'GPL-2.0-or-later' "$out/Tare-pink/scalable/apps/org.freedesktop.MalcontentControl.svg"
+grep -q 'Mozilla Public License, v. 2.0' "$out/Tare-pink/scalable/apps/libreoffice-calc.svg"
+# LibreOffice's six keep the app's own colour on the corner of the page, whatever the accent is.
+grep -q '#78fc4e' "$out/Tare-pink/scalable/apps/libreoffice-calc.svg"
+[[ -L $out/Tare-pink/scalable/apps/org.libreoffice.LibreOffice.calc.svg ]]
+pass 'the drawings under another licence, and their notice'
+
+# The yellow theme is the drawings as they are; another has its three shades where the brass was and no other change.
+for drawing in icons/*/*.svg; do
+	cmp "$drawing" "$out/Tare-yellow/scalable/${drawing#icons/}"
+done
+# A small drawing is the small size of a large one, never an icon of its own.
+for drawing in small/*/*.svg; do
+	cmp "$drawing" "$out/Tare-yellow/$drawing"
+	[[ -e icons/${drawing#small/} ]]
+done
+if grep -rqiE '#(e5a50a|ffe189|b98006)' "$out/Tare-teal" "$out/Tare-blue"; then false; fi
+diff -u <(sed 's/#e5a50a/#2190a4/g; s/#ffe189/#9ae2ef/g; s/#b98006/#1a7383/g' icons/places/user-trash-full.svg) \
+	"$out/Tare-teal/scalable/places/user-trash-full.svg"
+grep -q '#3584e4' "$out/Tare-blue/scalable/apps/org.gnome.Settings.svg"
+# Every drawing has the brass, in small letters as the build looks for it, and is a drawing that parses.
+for drawing in icons/*/*.svg small/*/*.svg; do
+	grep -qE '#(e5a50a|ffe189|b98006)' "$drawing"
+	if grep -qE '#[0-9a-f]*[A-F]' "$drawing"; then false; fi
+done
+python3 -c 'import sys, xml.dom.minidom; [xml.dom.minidom.parse(drawing) for drawing in sys.argv[1:]]' icons/*/*.svg small/*/*.svg
+pass 'the drawings in each accent colour'
+
+# Another name of a drawing is a link to it, with the accent's colours too.
+[[ -L $out/Tare-red/scalable/status/user-trash-full.svg ]]
+cmp "$out/Tare-red/scalable/places/user-trash-full.svg" "$out/Tare-red/scalable/status/user-trash-full.svg"
+cmp "$out/Tare-red/scalable/devices/drive-removable-media.svg" "$out/Tare-red/scalable/devices/media-removable.svg"
+grep -Fqx 'Name=Tare (teal)' "$out/Tare-teal/index.theme"
+grep -Fqx "X-Tare-Version=$version" "$out/Tare-teal/index.theme"
+grep -Fqx 'Inherits=Adwaita,AdwaitaLegacy,hicolor' "$out/Tare-teal/index.theme"
+grep -Fqx "Comment=Tare icons $version: Tare's own icons, and Adwaita's folders in GNOME's teal accent" "$out/Tare-teal/index.theme"
+[[ $(grep -c '^\[scalable/' "$out/Tare-teal/index.theme") == 6 ]]
+# The small drawings are listed first, for sizes up to 28 pixels, and an other name has the small one too.
+[[ $(grep -c '^\[small/' "$out/Tare-teal/index.theme") == 3 ]]
+grep -q '^Directories=small/devices,small/mimetypes,small/places,scalable/' "$out/Tare-teal/index.theme"
+[[ $(grep -A4 -Fx '[small/mimetypes]' "$out/Tare-teal/index.theme" | grep -c -x -e 'Size=16' -e 'MaxSize=28') == 2 ]]
+cmp "$out/Tare-red/small/devices/drive-removable-media.svg" "$out/Tare-red/small/devices/media-removable.svg"
+[[ -L $out/Tare-red/small/mimetypes/application-zip.svg && ! -e $out/Tare-red/small/apps ]]
+pass 'the other names of a drawing, and the theme file'
+
+# The archive has the themes and the pointer, each with its licences, the folders script and its colours, and is the
+# same from one build to the next.
+archive=$out/tare-theme-$version.tar.gz
+mkdir "$dir/unpacked"
+tar -xzf "$archive" -C "$dir/unpacked"
+diff -u <(printf '%s\n' Tare Tare-{blue,green,orange,pink,purple,red,slate,teal,yellow} folders shades) <(LC_ALL=C ls "$dir/unpacked")
+[[ -x $dir/unpacked/folders ]]
+cmp LICENSE "$dir/unpacked/Tare/LICENSE"
+cmp licenses/GPL-3.0.txt "$dir/unpacked/Tare-slate/licenses/GPL-3.0.txt"
+cmp "$dir/unpacked/Tare-pink/scalable/apps/org.gnome.Software.svg" "$out/Tare-pink/scalable/apps/org.gnome.Software.svg"
+before=$(sha256sum <"$archive")
+bash src/build "$out" >/dev/null
+[[ $(sha256sum <"$archive") == "$before" ]]
+pass 'the archive of a release'
+
+# The pointer theme: Adwaita's 35 shapes and 16 older ones as XCursor files, the other names of a shape as links,
+# none of them broken, with Adwaita behind it.
+pointer=$dir/unpacked/Tare
+[[ $(find "$pointer/cursors" -type f | wc -l) == 51 && $(find "$pointer/cursors" -type l | wc -l) == 99 ]]
+[[ -z $(find "$pointer/cursors" -xtype l) ]]
+for shape in "$pointer"/cursors/*; do
+	[[ $(head -c 4 "$shape") == Xcur ]]
+done
+[[ $(readlink "$pointer/cursors/left_ptr") == default && $(readlink "$pointer/cursors/xterm") == text ]]
+grep -Fqx 'Inherits=Adwaita' "$pointer/index.theme"
+grep -Fqx "X-Tare-Version=$version" "$pointer/index.theme"
+# The files kept in pointer/ are what src/pointer draws now, checked where there is the library to draw them.
+if python3 -c 'import cairo' 2>/dev/null; then
+	python3 src/pointer "$dir/drawn"
+	diff -r --no-dereference pointer "$dir/drawn"
+	pass 'the pointer, as src/pointer draws it'
+else
+	pass 'the pointer (not drawn again: no python3-cairo here)'
+fi
+
+# The folders script, on the unpacked archive and an Adwaita cut to a few files: a folder, the folder as a kind of
+# file, a kind of file that is no folder, a name that Tare draws, and a place with no blue.
+adwaita=$dir/Adwaita
+themes=$dir/unpacked
+mkdir -p "$adwaita/scalable/places" "$adwaita/scalable/mimetypes"
+echo '<svg><path fill="#438de6"/><path fill="#62A0EA"/><path fill="#a4caee"/><path fill="#deddda"/></svg>' >"$adwaita/scalable/places/folder.svg"
+echo '<svg><path fill="#afd4ff"/><path fill="#c0d5ea"/></svg>' >"$adwaita/scalable/mimetypes/inode-directory.svg"
+echo '<svg><path fill="#438de6"/></svg>' >"$adwaita/scalable/mimetypes/some-other-kind.svg"
+echo '<svg><path fill="#438de6"/></svg>' >"$adwaita/scalable/places/user-trash.svg"
+echo '<svg><path fill="#deddda"/></svg>' >"$adwaita/scalable/places/user-bookmarks.svg"
+"$themes/folders" "$adwaita"
+[[ $(<"$themes/Tare-teal/scalable/places/folder.svg") == '<svg><path fill="#4ec6db"/><path fill="#6bcfe1"/><path fill="#a9dfe9"/><path fill="#deddda"/></svg>' ]]
+[[ $(<"$themes/Tare-yellow/scalable/mimetypes/inode-directory.svg") == '<svg><path fill="#ffe8af"/><path fill="#eedfbc"/></svg>' ]]
+[[ ! -e $themes/Tare-teal/scalable/places/user-bookmarks.svg && ! -e $themes/Tare-teal/scalable/mimetypes/some-other-kind.svg ]]
+[[ ! -e $themes/Tare-blue/scalable/places/folder.svg && ! -e $themes/Tare-blue/scalable/mimetypes/inode-directory.svg ]]
+grep -q '#2190a4' "$themes/Tare-teal/scalable/places/user-trash.svg"
+# Run again, it writes nothing; after a newer Adwaita with another folder, the copies follow.
+touch -d '2001-01-01' "$themes/Tare-red/scalable/places/folder.svg"
+"$themes/folders" "$adwaita" "$themes"
+[[ $(date -r "$themes/Tare-red/scalable/places/folder.svg" +%Y) == 2001 ]]
+echo '<svg><rect fill="#438de6"/></svg>' >"$adwaita/scalable/places/folder.svg"
+"$themes/folders" "$adwaita" "$themes"
+[[ $(<"$themes/Tare-red/scalable/places/folder.svg") == '<svg><rect fill="#e84154"/></svg>' ]]
+# With no Adwaita to read it says so and fails, and the themes keep what they have.
+if output=$("$themes/folders" "$dir/none" "$themes" 2>&1); then false; fi
+[[ $output == "folders: no folder icon with Adwaita's blue in $dir/none" ]]
+[[ -s $themes/Tare-teal/scalable/apps/org.gnome.Nautilus.svg ]]
+pass "Adwaita's folders in each accent colour"
