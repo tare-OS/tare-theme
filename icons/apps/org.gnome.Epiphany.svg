@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 128 128" width="128" height="128">
 <!-- The app icon of GNOME Web, from Epiphany (https://gitlab.gnome.org/GNOME/epiphany). Copyright the Epiphany
      contributors. Changed for Tare on 2026-12-22: its colours, and drawn smaller with a shadow under it.
      Licence: GPL-3.0-or-later, not the MIT licence of the drawings around it. See NOTICE. -->
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 128 128" width="128" height="128">
 <defs><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#000" flood-opacity="0.32"/></filter></defs>
 <g filter="url(#sh)"><svg x="10" y="10" width="108" height="108" viewBox="0 0 128 128">
     <linearGradient id="a" gradientUnits="userSpaceOnUse" x1="98" x2="108" y1="112" y2="112">

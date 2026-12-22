@@ -69,6 +69,20 @@ done
 python3 -c 'import sys, xml.dom.minidom; [xml.dom.minidom.parse(drawing) for drawing in sys.argv[1:]]' icons/*/*.svg small/*/*.svg
 pass 'the drawings in each accent colour'
 
+# A program that loads its icons with gdk-pixbuf, as those of GTK 3 do, knows an SVG by the "<svg" near the start of
+# the file. After a long comment it is not found and the icon is not shown, so a note on a licence goes inside <svg>.
+for drawing in icons/*/*.svg small/*/*.svg; do
+	[[ $(head -c 256 "$drawing") == *'<svg'* ]]
+done
+# They are loaded as well, where there is a gdk-pixbuf that reads SVG.
+pixbuf='import gi, sys; gi.require_version("GdkPixbuf", "2.0"); from gi.repository.GdkPixbuf import Pixbuf'
+if python3 -c "$pixbuf; sys.exit(not any(kind.get_name() == 'svg' for kind in Pixbuf.get_formats()))" 2>/dev/null; then
+	python3 -c "$pixbuf; [Pixbuf.new_from_file_at_size(drawing, 64, 64) for drawing in sys.argv[1:]]" icons/*/*.svg small/*/*.svg
+	pass 'the drawings, loaded with gdk-pixbuf'
+else
+	pass 'the drawings (not loaded: no gdk-pixbuf for SVG here)'
+fi
+
 # Another name of a drawing is a link to it, with the accent's colours too.
 [[ -L $out/Tare-red/scalable/status/user-trash-full.svg ]]
 cmp "$out/Tare-red/scalable/places/user-trash-full.svg" "$out/Tare-red/scalable/status/user-trash-full.svg"
