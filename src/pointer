@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""pointer [OUT [PREVIEW]]: draws Tare's pointer, graphite with a light edge, as XCursor files in OUT (pointer where
-none is given).
+"""pointer [OUT [PREVIEW]]: draws Tare's pointer, graphite with a light edge, in two forms, each a folder in OUT (the
+repository where none is given): pointer/ has Xcursor files, and pointer-scalable/ the same shapes as SVG.
 
-OUT gets the 35 shapes Adwaita's pointer has, under the same names, 16 more that older programs ask for (the pencil,
-the colour picker, single arrows, tees and corners), and links for the other names of a shape: Adwaita's 28, and
-the older X11, Qt and KDE names, some of which are numbers. Each file has the shape in Adwaita's six sizes. PREVIEW, when given, gets a PNG of each shape at 96 and at 24 pixels, to look at.
+Each form has the 35 shapes Adwaita's pointer has, under the same names, 16 more that older programs ask for (the
+pencil, the colour picker, single arrows, tees and corners), and links for the other names of a shape: Adwaita's 28,
+and the older X11, Qt and KDE names, some of which are numbers. An Xcursor file has the shape in Adwaita's six sizes.
+GNOME Shell 51 and later draw the SVG and do not read the Xcursor files, which are for X11 programs, those that load
+the pointer themselves, and older versions of GNOME. PREVIEW, when given, gets a PNG of each shape at 96 and at 24
+pixels, to look at.
 
-The files in pointer/ are this script's output and are kept in the repository, so the build needs no drawing
-library: run this again after a change here. It needs python3-cairo.
+Both folders are this script's output and are kept in the repository, so the build needs no drawing library: run this
+again after a change here. It needs python3-cairo.
 """
+import json
 import math
 import os
 import struct
@@ -21,6 +25,7 @@ EDGE = (0xf6 / 255, 0xf5 / 255, 0xf4 / 255)
 SIZES = (24, 30, 36, 48, 72, 96)
 EDGE_WIDTH = 1.0
 FRAMES, DELAY = 24, 40
+FORMS = ("pointer", "pointer-scalable")
 LINKS = """arrow default
 bd_double_arrow nwse-resize
 bottom_left_corner sw-resize
@@ -334,23 +339,77 @@ def xcursor(frames, hot):
     return head + body
 
 
+def svg(parts):
+    """The shape as an SVG 24 pixels a side, drawn in the layers that picture() draws."""
+    pen = cairo.Context(cairo.ImageSurface(cairo.FORMAT_A8, 1, 1))
+    pen.scale(64, 64)  # cairo keeps a path in steps of 1/256 pixel: finer ones, for curves that stay smooth when large
+
+    def data(path):
+        pen.new_path()
+        path(pen)
+        return "".join("MLCZ"[kind] + " ".join(f"{round(value, 3):g}" for value in points) for kind, points in pen.copy_path())
+
+    def layer(group, kinds, colour, grow):
+        colour = "#" + "".join(f"{round(value * 255):02x}" for value in colour)
+        for kind, path, width in group:
+            if kind in kinds:
+                fill = colour if kind in "FW" else "none"
+                stroke = f' stroke="{colour}" stroke-width="{width + grow:g}"' if width + grow else ""
+                lines.append(f'<path d="{data(path)}" fill="{fill}"{stroke}/>')
+
+    lines = ['<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">',
+             '<filter id="shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">'
+             '<feDropShadow dx="0" dy="0.9" stdDeviation="0.65" flood-color="#000" flood-opacity="0.34"/></filter>',
+             '<g filter="url(#shadow)" stroke-linejoin="round" stroke-linecap="round">']
+    group = []
+    for part in parts + OVER:
+        if part[0] != "|":
+            group.append(part)
+            continue
+        layer(group, "FS", EDGE, 2 * EDGE_WIDTH)
+        layer(group, "W", EDGE, 0)
+        layer(group, "FSD", FILL, 0)
+        layer(group, "G", EDGE, 0)
+        group = []
+    return "\n".join(lines + ["</g>", "</svg>", ""])
+
+
+def scalable(folder, frames, hot):
+    """The folder of a shape for GNOME Shell: an SVG for each frame, and metadata.json, which names them."""
+    os.makedirs(folder, exist_ok=True)
+    about = []
+    for i, parts in enumerate(frames, 1):
+        name = os.path.basename(folder) + (f"-{i:02}" if len(frames) > 1 else "") + ".svg"
+        with open(f"{folder}/{name}", "w") as file:
+            file.write(svg(parts))
+        about.append({"filename": name, "nominal_size": 24, "hotspot_x": round(hot[0], 2), "hotspot_y": round(hot[1], 2)})
+        if len(frames) > 1:
+            about[-1]["delay"] = DELAY
+    with open(f"{folder}/metadata.json", "w") as file:
+        file.write(json.dumps(about, indent=2) + "\n")
+
+
 def main():
-    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "pointer")
+    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
     preview = sys.argv[2] if len(sys.argv) > 2 else None
-    os.makedirs(out, exist_ok=True)
+    for form in FORMS:
+        os.makedirs(f"{out}/{form}", exist_ok=True)
     for name, (parts, hot) in list(SHAPES.items()) + [(name, (frame(40), hot)) for name, (frame, hot) in MOVING.items()]:
         if preview:
             picture(parts, 96).write_to_png(f"{preview}/{name}.png")
             picture(parts, 24).write_to_png(f"{preview}/{name}-24.png")
-    for name, (parts, hot) in SHAPES.items():
-        open(f"{out}/{name}", "wb").write(xcursor([parts], hot))
-    for name, (frame, hot) in MOVING.items():
-        open(f"{out}/{name}", "wb").write(xcursor([frame(360 * i / FRAMES) for i in range(FRAMES)], hot))
+    shapes = {name: ([parts], hot) for name, (parts, hot) in SHAPES.items()}
+    shapes.update((name, ([frame(360 * i / FRAMES) for i in range(FRAMES)], hot)) for name, (frame, hot) in MOVING.items())
+    for name, (frames, hot) in shapes.items():
+        with open(f"{out}/pointer/{name}", "wb") as file:
+            file.write(xcursor(frames, hot))
+        scalable(f"{out}/pointer-scalable/{name}", frames, hot)
     for pair in LINKS.splitlines():
         link, shape = pair.split()
-        if os.path.lexists(f"{out}/{link}"):
-            os.remove(f"{out}/{link}")
-        os.symlink(shape, f"{out}/{link}")
+        for form in FORMS:
+            if os.path.lexists(f"{out}/{form}/{link}"):
+                os.remove(f"{out}/{form}/{link}")
+            os.symlink(shape, f"{out}/{form}/{link}")
 
 
 main()

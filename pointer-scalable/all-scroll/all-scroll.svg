@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+<filter id="shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><feDropShadow dx="0" dy="0.9" stdDeviation="0.65" flood-color="#000" flood-opacity="0.34"/></filter>
+<g filter="url(#shadow)" stroke-linejoin="round" stroke-linecap="round">
+<path d="M12 2.8L15 6.2L9 6.2ZM12 2.8" fill="#f6f5f4" stroke="#f6f5f4" stroke-width="2.9"/>
+<path d="M21.2 12L17.8 15L17.8 9ZM21.2 12" fill="#f6f5f4" stroke="#f6f5f4" stroke-width="2.9"/>
+<path d="M12 21.2L9 17.8L15 17.8ZM12 21.2" fill="#f6f5f4" stroke="#f6f5f4" stroke-width="2.9"/>
+<path d="M2.8 12L6.2 9L6.2 15ZM2.8 12" fill="#f6f5f4" stroke="#f6f5f4" stroke-width="2.9"/>
+<path d="M13.7 12C13.7 12.939 12.939 13.7 12 13.7C11.061 13.7 10.3 12.939 10.3 12C10.3 11.061 11.061 10.3 12 10.3C12.939 10.3 13.7 11.061 13.7 12ZM13.7 12" fill="#f6f5f4" stroke="#f6f5f4" stroke-width="2.5"/>
+<path d="M12 2.8L15 6.2L9 6.2ZM12 2.8" fill="#3d3846" stroke="#3d3846" stroke-width="0.9"/>
+<path d="M21.2 12L17.8 15L17.8 9ZM21.2 12" fill="#3d3846" stroke="#3d3846" stroke-width="0.9"/>
+<path d="M12 21.2L9 17.8L15 17.8ZM12 21.2" fill="#3d3846" stroke="#3d3846" stroke-width="0.9"/>
+<path d="M2.8 12L6.2 9L6.2 15ZM2.8 12" fill="#3d3846" stroke="#3d3846" stroke-width="0.9"/>
+<path d="M13.7 12C13.7 12.939 12.939 13.7 12 13.7C11.061 13.7 10.3 12.939 10.3 12C10.3 11.061 11.061 10.3 12 10.3C12.939 10.3 13.7 11.061 13.7 12ZM13.7 12" fill="#3d3846" stroke="#3d3846" stroke-width="0.5"/>
+</g>
+</svg>
