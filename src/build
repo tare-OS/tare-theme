@@ -1,0 +1,82 @@
+#!/usr/bin/env bash
+# build [FOLDER]: makes Tare's icon themes in FOLDER (dist where none is given), one for each of GNOME's accent
+# colours, the pointer theme, and the archive of a release beside them, tare-theme-VERSION.tar.gz.
+#
+# The drawings in icons/ are drawn once, in brass, with three shades of it and no other colour but greys. A theme
+# is those drawings with the accent's three shades where the brass was, so the yellow theme is the drawings as
+# they are. Beside this script, shades has the colours and aliases the other names a drawing
+# is known by.
+#
+# The drawings in small/ are the same icons drawn again on a 16 by 16 grid, flat and with less in them. A theme
+# shows them up to 28 pixels and the large drawings above that, so its file lists the small folders first.
+set -Eeuo pipefail
+cd "$(dirname "$0")/.."
+
+out=${1:-dist}
+version=$(<VERSION)
+readonly brass=('#e5a50a' '#ffe189' '#b98006')
+
+# The theme's own file: every icon it does not have is Adwaita's.
+index_theme() {
+	local accent=$1 folder context
+	cat <<EOF
+[Icon Theme]
+Name=Tare ($accent)
+Comment=Tare icons $version: Tare's own icons, and Adwaita's folders in GNOME's $accent accent
+Inherits=Adwaita,AdwaitaLegacy,hicolor
+Directories=small/devices,small/mimetypes,small/places,scalable/apps,scalable/categories,scalable/devices,scalable/mimetypes,scalable/places,scalable/status
+X-Tare-Version=$version
+EOF
+	for folder in devices:Devices mimetypes:MimeTypes places:Places; do
+		context=${folder#*:}
+		printf '\n[small/%s]\nContext=%s\nSize=16\nMinSize=8\nMaxSize=28\nType=Scalable\n' "${folder%:*}" "$context"
+	done
+	for folder in apps:Applications categories:Categories devices:Devices mimetypes:MimeTypes places:Places status:Status; do
+		context=${folder#*:}
+		printf '\n[scalable/%s]\nContext=%s\nSize=128\nMinSize=8\nMaxSize=512\nType=Scalable\n' "${folder%:*}" "$context"
+	done
+}
+
+rm -rf -- "$out"
+while read -r accent base light dark _; do
+	theme=$out/Tare-$accent
+	for drawing in icons/*/*.svg small/*/*.svg; do
+		target=$theme/${drawing/#icons\//scalable/}
+		mkdir -p "${target%/*}"
+		sed "s/${brass[0]}/$base/g; s/${brass[1]}/$light/g; s/${brass[2]}/$dark/g" "$drawing" >"$target"
+	done
+	while read -r name drawing; do
+		[[ -e $theme/scalable/$drawing.svg ]] || {
+			echo "build: aliases names $drawing, which is not a drawing" >&2
+			exit 1
+		}
+		mkdir -p "$theme/scalable/${name%/*}"
+		ln -s "../$drawing.svg" "$theme/scalable/$name.svg"
+		# The other name has the small drawing too, where its kind of icon has small drawings at all.
+		if [[ -e $theme/small/$drawing.svg && -d small/${name%/*} ]]; then
+			ln -s "../$drawing.svg" "$theme/small/$name.svg"
+		fi
+	done <src/aliases
+	index_theme "$accent" >"$theme/index.theme"
+	# A theme carries the licences of its drawings: MIT, and the GPL of the two that NOTICE names.
+	cp -R LICENSE NOTICE licenses "$theme/"
+done <src/shades
+cp src/folders src/shades "$out/"
+
+# The pointer is one theme, Tare, whatever the accent is. Its files are in pointer/, as src/pointer drew them.
+mkdir -p "$out/Tare"
+cp -a pointer "$out/Tare/cursors"
+cp LICENSE "$out/Tare/"
+cat >"$out/Tare/index.theme" <<EOF
+[Icon Theme]
+Name=Tare
+Comment=Tare pointer $version: graphite with a light edge
+Inherits=Adwaita
+X-Tare-Version=$version
+EOF
+
+# The same archive from the same files, whenever and wherever it is made.
+themes=("$out"/Tare-*)
+tar -C "$out" --sort=name --owner=0 --group=0 --numeric-owner --mtime="@${SOURCE_DATE_EPOCH:-0}" -cf - \
+	folders shades Tare "${themes[@]#"$out"/}" | gzip -n >"$out/tare-theme-$version.tar.gz"
+echo "build: $out/tare-theme-$version.tar.gz"

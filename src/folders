@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# folders [ADWAITA [THEMES]]: gives Tare's themes the folder icons of the computer's Adwaita, in each accent's
+# colour. ADWAITA is Adwaita's folder (/usr/share/icons/Adwaita where none is given) and THEMES the folder that
+# holds the Tare-<accent> themes (this script's own).
+#
+# Adwaita's folders are blue whatever the accent is: the blue is written in their drawings, in five shades. The
+# folders are not Tare's drawings, so they are not in the archive: they are read from the Adwaita installed here,
+# and each theme but the blue one gets a copy with its accent's five shades. Run it again after an update of
+# Adwaita; it writes only what has changed.
+set -Eeuo pipefail
+
+here=$(cd "$(dirname "$0")" && pwd)
+adwaita=${1:-/usr/share/icons/Adwaita}/scalable
+themes=${2:-$here}
+readonly blue='#(438de6|62a0ea|a4caee|afd4ff|c0d5ea)'
+
+# Every icon of Adwaita's places that has the blue, and the folder as a kind of file. A name that Tare draws
+# itself stays Tare's.
+names=()
+while IFS= read -r file; do
+	name=${file#"$adwaita/"}
+	[[ -e $themes/Tare-blue/scalable/$name ]] || names+=("$name")
+done < <(grep -liE "$blue" "$adwaita"/places/*.svg "$adwaita/mimetypes/inode-directory.svg" 2>/dev/null | LC_ALL=C sort)
+if ((${#names[@]} == 0)); then
+	echo "folders: no folder icon with Adwaita's blue in ${adwaita%/scalable}" >&2
+	exit 1
+fi
+
+while read -r accent _ _ _ one two three four five; do
+	[[ $accent != blue && -d $themes/Tare-$accent ]] || continue
+	for name in "${names[@]}"; do
+		target=$themes/Tare-$accent/scalable/$name
+		text=$(sed "s/#438de6/$one/Ig; s/#62a0ea/$two/Ig; s/#a4caee/$three/Ig; s/#afd4ff/$four/Ig; s/#c0d5ea/$five/Ig" \
+			"$adwaita/$name")
+		if [[ -f $target && $(<"$target") == "$text" ]]; then
+			continue
+		fi
+		mkdir -p "${target%/*}"
+		printf '%s\n' "$text" >"$target.new"
+		mv -f -- "$target.new" "$target"
+	done
+done <"$here/shades"
