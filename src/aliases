@@ -306,3 +306,7 @@ apps/org.libreoffice.LibreOffice.impress apps/libreoffice-impress
 apps/org.libreoffice.LibreOffice.draw apps/libreoffice-draw
 apps/org.libreoffice.LibreOffice.math apps/libreoffice-math
 apps/org.libreoffice.LibreOffice.base apps/libreoffice-base
+apps/org.winehq.Wine apps/wine
+apps/com.transmissionbt.Transmission apps/transmission
+apps/org.gnome.Firmware categories/system-component-firmware
+apps/io.missioncenter.MissionCenter apps/org.gnome.SystemMonitor
