@@ -116,7 +116,7 @@ bash src/build "$out" >/dev/null
 pass 'the archive of a release'
 
 # The pointer theme: Adwaita's 35 shapes and 16 older ones as Xcursor files, the other names of a shape as links,
-# none of them broken, with Adwaita behind it.
+# none of them broken. It has no index.theme, which would put it in the lists of icon themes, where it has no icons.
 pointer=$dir/unpacked/Tare
 [[ $(find "$pointer/cursors" -type f | wc -l) == 51 && $(find "$pointer/cursors" -type l | wc -l) == 99 ]]
 [[ -z $(find "$pointer/cursors" -xtype l) ]]
@@ -145,8 +145,7 @@ for shape in sorted(os.listdir(sys.argv[1])):
         assert frame["nominal_size"] == 24 and 0 <= frame["hotspot_x"] < 24 and 0 <= frame["hotspot_y"] < 24, shape
         assert xml.dom.minidom.parse(f"{folder}/{frame['filename']}").documentElement.getAttribute("width") == "24", shape
 EOF
-grep -Fqx 'Inherits=Adwaita' "$pointer/index.theme"
-grep -Fqx "X-Tare-Version=$version" "$pointer/index.theme"
+diff -u <(printf '%s\n' LICENSE cursors cursors_scalable) <(LC_ALL=C ls "$pointer")
 # The files kept in pointer/ and pointer-scalable/ are what src/pointer draws now, checked where there is the library to draw them.
 if python3 -c 'import cairo' 2>/dev/null; then
 	python3 src/pointer "$dir/drawn"
