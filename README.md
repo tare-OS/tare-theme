@@ -55,6 +55,7 @@ The pointer theme is called `Tare`. It is the same graphite with a light edge, w
 
 - **Apps:** GNOME's apps, LibreOffice, and others such as Transmission, GParted, Rhythmbox and Wine.
 - **Files:** 90 kinds, from documents and archives to source code, e-books and disk images.
+- **Settings:** the categories of settings programs and menus, such as sound, displays, users and accessories.
 - **Devices and places:** 27 devices, USB drives, the recycle bin, networks and servers.
 - **Small sizes:** files, devices and places are drawn a second time on a 16 by 16 grid, flat and simpler, so they stay clear in a list.
 - **Folders:** Adwaita's own drawings, in your accent's colour.
@@ -80,6 +81,7 @@ The pointer theme is called `Tare`. It is the same graphite with a light edge, w
 | LibreOffice's six apps | `libreoffice-writer`, `-calc`, `-impress`, `-draw`, `-math` and `-base`, and the names of the Flatpak (`org.libreoffice.LibreOffice.writer` and so on): LibreOffice's own icons with the page in graphite, the app's colour kept on its corner, under LibreOffice's licence and not Tare's (see [Licence](#licence)) |
 | GNOME Web and Parental Controls | `org.gnome.Epiphany`, `org.freedesktop.MalcontentControl`: the apps' own icons in Tare's colours, under the apps' licences and not Tare's (see [Licence](#licence)) |
 | GNOME Software's components | `system-component-addon`, `-application`, `-codecs`, `-driver`, `-firmware`, `-input-sources`, `-language`, `-os-updates` and `-runtime` |
+| Settings and menu categories | Sound, displays, wallpaper, screen saver, screen lock, colour, accessibility, keyboard shortcuts, online accounts, users, sharing, power, date and time, fonts, language and the rest, under the names older settings programs and menus ask for (`preferences-system-sound`, `applications-accessories` and so on). GNOME's own Settings shows symbolic icons, which are Adwaita's |
 | Tare's mark | `start-here`, `distributor-logo` |
 | 90 kinds of file | Adwaita's names (`text-x-generic`, `x-office-spreadsheet`, `audio-x-generic` and so on), `application-pdf`, and 63 more under the names of their types: archives, disc images, e-books, torrents, encrypted files and keys, calendars, databases, source code, data files (JSON, YAML, XML), Markdown, style sheets, build files, patches, translations, launchers, e-mails, feeds, subtitles, themes, colour profiles, virtual disks, vector and layered images, game ROMs, Windows programs, Debian, Flatpak, Snap and Android packages, logs, playlists, MIDI, sheet music, audio projects, map data, PostScript, Publisher, formulas, Java archives, web links, 3D printer files and files of an unknown kind. Six audio formats (MP3, FLAC, OGG, WAV, WMA and M4A) and eleven office formats (those of Word, Excel, PowerPoint, Access and Hangul, and six of OpenDocument) each have a drawing with the name of the format on it |
 | 27 devices | Adwaita's names (`computer`, `drive-harddisk`, `printer`, `input-keyboard`, `phone` and so on), and `computer-laptop`, `drive-harddisk-solidstate`, `audio-speakers`, `network-wired`, `media-floppy` and `multimedia-player` |
