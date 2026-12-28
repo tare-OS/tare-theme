@@ -4,7 +4,7 @@
      contributors. Changed for Tare on 2026-12-22: its colours, and drawn smaller with a shadow under it.
      Licence: GPL-3.0-or-later, not the MIT licence of the drawings around it. See NOTICE. -->
 <defs><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#000" flood-opacity="0.32"/></filter></defs>
-<g filter="url(#sh)"><svg x="10" y="10" width="108" height="108" viewBox="0 0 128 128">
+<g filter="url(#sh)"><g transform="translate(10 10) scale(0.84375)">
     <linearGradient id="a" gradientUnits="userSpaceOnUse" x1="98" x2="108" y1="112" y2="112">
         <stop offset="0" stop-color="#2e2b36"/>
         <stop offset="1" stop-color="#3d3846"/>
@@ -66,5 +66,5 @@
     <g clip-path="url(#i)" mask="url(#h)" transform="matrix(1 0 0 1 -8 -16)">
         <path d="m 169.5 27 v 1 h 13 v -1 z m 0 0" fill="#2e3436"/>
     </g>
-</svg></g>
+</g></g>
 </svg>
