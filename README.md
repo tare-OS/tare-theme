@@ -178,7 +178,7 @@ The build needs bash, sed and tar, and nothing else.
 <summary><b>Add or change an icon</b></summary>
 <br>
 
-- **Format:** a 128 by 128 SVG in the folder of its kind (`icons/apps`, `icons/categories`, `icons/devices`, `icons/mimetypes`, `icons/places` or `icons/status`), named as the icon it stands for.
+- **Format:** a 128 by 128 SVG in the folder of its kind (`icons/apps`, `icons/categories`, `icons/devices`, `icons/mimetypes`, `icons/places` or `icons/status`), named as the icon it stands for. To make a drawing smaller or move it, use a `<g transform>` and not an `<svg>` inside the `<svg>`: GTK 4 cuts such a drawing off when it has a shadow, which `make test` checks.
 - **Colours:** only the brass and greys. The brass is `#e5a50a`, a light `#ffe189` and a dark `#b98006`. It is also the yellow accent, so the yellow theme is the drawings as they are. LibreOffice's six apps are the one exception: the corner of the page keeps the app's colour, which says which app it is.
 - **Small size:** an icon that is often shown small, in a list of files for example, should have a 16 by 16 drawing of the same name in `small/`. Only `devices`, `mimetypes` and `places` have small drawings so far; another kind needs its folder added to the theme file in `src/build`.
 - **Licence:** make a new drawing. One taken from another project brings that project's licence with it. It then needs a note in the file, an entry in `NOTICE` and the licence's text in `licenses/`, which `make test` checks. Put the note inside the `<svg>`: GTK 3 does not show an icon with a long comment before it.

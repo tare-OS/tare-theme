@@ -83,6 +83,14 @@ else
 	pass 'the drawings (not loaded: no gdk-pixbuf for SVG here)'
 fi
 
+# GTK 4 draws an icon itself, and its drawing of an <svg> inside the <svg> is wrong when a filter is on it: of the
+# six of LibreOffice, made smaller that way under their shadow, it showed a corner of the page. A drawing is moved
+# and made smaller with a <g transform> instead.
+for drawing in icons/*/*.svg small/*/*.svg; do
+	[[ $(grep -o '<svg[ >]' "$drawing" | wc -l) == 1 ]]
+done
+pass 'no drawing inside another'
+
 # Another name of a drawing is a link to it, with the accent's colours too.
 [[ -L $out/Tare-red/scalable/status/user-trash-full.svg ]]
 cmp "$out/Tare-red/scalable/places/user-trash-full.svg" "$out/Tare-red/scalable/status/user-trash-full.svg"
