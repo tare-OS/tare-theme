@@ -5,6 +5,7 @@ devices/drive-harddisk-usb devices/drive-removable-media
 status/user-trash-full places/user-trash-full
 apps/org.gnome.Console apps/org.gnome.Ptyxis
 apps/org.gnome.Terminal apps/org.gnome.Ptyxis
+apps/app.devsuite.Ptyxis apps/org.gnome.Ptyxis
 apps/org.gnome.Evince apps/org.gnome.Papers
 apps/org.gnome.Totem apps/org.gnome.Showtime
 apps/org.gnome.Resources apps/org.gnome.SystemMonitor
@@ -62,6 +63,7 @@ apps/file-manager apps/org.gnome.Nautilus
 apps/gnome-photos apps/org.gnome.Photos
 apps/multimedia-photo-manager apps/org.gnome.Photos
 apps/org.gnome.Mahjongg apps/gnome-mahjongg
+apps/org.gnome.Aisleriot apps/gnome-aisleriot
 apps/org.gnome.Mines apps/gnome-mines
 apps/gnome-help apps/org.gnome.Yelp
 apps/system-help apps/org.gnome.Yelp
