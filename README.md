@@ -59,6 +59,7 @@ The pointer theme is called `Tare`. It is the same graphite with a light edge, w
 - **Devices and places:** 26 devices, USB drives, the recycle bin, networks and servers.
 - **Small sizes:** files, devices and places are drawn a second time on a 16 by 16 grid, flat and simpler, so they stay clear in a list.
 - **Folders:** Adwaita's own drawings, in your accent's colour.
+- **Every other app:** a service that shows an installed app the theme has no drawing for with its own icon in the theme's colours. See [the icons of other apps](#the-icons-of-other-apps).
 - **Pointer:** 51 shapes, as SVG for GNOME 51 and later and as Xcursor files for X11 programs and older versions of GNOME.
 
 <details>
@@ -91,6 +92,28 @@ The pointer theme is called `Tare`. It is the same graphite with a light edge, w
 
 </details>
 <br>
+
+## The icons of other apps
+
+The theme draws a few apps by hand. Every other app you have installed keeps its own icon, which a small service shows in the theme's colours: the largest part of the icon becomes graphite, one smaller part takes your accent, and the rest becomes greys. An icon of one colour becomes a sign in your accent on a graphite tile.
+
+- **Your apps:** when you log in, and when an app is installed or removed, it writes the icon of each app into your own folder of the theme, `~/.local/share/icons/Tare-ACCENT/scalable/apps`, in all nine accents. A name the theme draws by hand is left to the theme, and so is a picture you put in that folder yourself.
+- **Apps you have not installed:** a store shows them with the pictures of its catalogue, which the service does not touch.
+- **Without it:** nothing breaks. Apps the theme does not draw show their own icons as they are.
+
+It runs as you, with no rights of its own. `tare-icons --remove` takes away every icon it wrote and nothing else.
+
+The release's archive has its source in `service/`: it is C, and whoever packages the theme compiles it. Tare does. On another desktop it is one more step after the [installation](#installation), and needs Meson, a C compiler and the development files of GLib, librsvg, cairo and zlib:
+
+```bash
+meson setup ~/.cache/tare-icons-build ~/.local/share/icons/service \
+  --prefix="$HOME/.local" -Dshades="$HOME/.local/share/icons/shades"
+meson install -C ~/.cache/tare-icons-build
+systemctl --user daemon-reload
+systemctl --user enable --now tare-icons-sync.path tare-icons-sync.service
+```
+
+To take it away again, run `~/.local/libexec/tare/tare-icons --remove`, turn the two units off with `systemctl --user disable --now`, and delete `~/.local/libexec/tare` and the two `tare-icons-sync` units in `~/.local/lib/systemd/user`.
 
 ## Installation
 
@@ -138,7 +161,7 @@ gsettings reset org.gnome.desktop.interface icon-theme
 gsettings reset org.gnome.desktop.interface cursor-theme
 ```
 
-Then delete what the release put in `~/.local/share/icons`: the folder `Tare`, the nine folders `Tare-blue` to `Tare-yellow`, and the files `folders` and `shades`. If you made the link for X11 programs, delete `~/.icons/Tare` too.
+Then delete what the release put in `~/.local/share/icons`: the folder `Tare`, the nine folders `Tare-blue` to `Tare-yellow`, the folder `service`, and the files `folders` and `shades`. If you made the link for X11 programs, delete `~/.icons/Tare` too.
 
 </details>
 <br>
@@ -160,7 +183,7 @@ Everything is done with `make` from the project folder:
 | `make check` | Lint the scripts (shellcheck, shfmt) |
 | `make help` | List these commands |
 
-The build needs bash, sed and tar, and nothing else.
+The build needs bash, sed and tar, and nothing else. The service is the one part that is compiled: its tests are part of `make test` where Meson, a C compiler, and the development files of GLib, librsvg, cairo and zlib are installed, and are passed over where they are not.
 
 | Path | What it has |
 | --- | --- |
@@ -169,6 +192,7 @@ The build needs bash, sed and tar, and nothing else.
 | `src/shades` | For each accent, the three colours that take the place of the brass, and the five that take the place of Adwaita's blues in the folders |
 | `src/aliases` | The other names a drawing is installed under: older names of the same app, and the file types that share a drawing |
 | `src/pointer` | The script that draws the pointer |
+| `service/` | The service that shows other apps' icons in the theme's colours, in C: `recolour.c` sorts an icon into its parts and paints them, `picture.c` reads and writes the pictures, `sync.c` keeps the icons of installed apps, and `tests/` checks each |
 | `pointer/`, `pointer-scalable/` | The pointer as Xcursor files and as SVG, as `src/pointer` drew them |
 | `media/` | The pictures on this page. The build does not use them |
 

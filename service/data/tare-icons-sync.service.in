@@ -1,0 +1,19 @@
+# Tare: the icon of every app installed here, in Tare's colours, in the person's own icon theme.
+# It runs at the start of a session, and tare-icons-sync.path runs it when an app comes or goes.
+[Unit]
+Description=The icons of the apps here in Tare's colours
+Documentation=https://github.com/tare-OS/tare-theme
+ConditionUser=!@system
+
+[Service]
+Type=oneshot
+# An app's launcher and its icon do not land in the same instant, and neither do the many apps of
+# one install: it waits for them, which also keeps it out of the way of a session that is starting.
+ExecStartPre=sleep 3
+ExecStart=@command@ --sync
+# It is no one's hurry: whatever else wants the computer goes first.
+Nice=19
+IOSchedulingClass=idle
+
+[Install]
+WantedBy=graphical-session.target

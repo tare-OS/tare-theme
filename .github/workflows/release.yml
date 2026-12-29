@@ -33,6 +33,12 @@ jobs:
         run: |
           [[ "$RELEASE_BRANCH" =~ ^dev/v[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.-]+)?$ ]]
           echo "${RELEASE_BRANCH#dev/v}" >VERSION
+      # The service is C, and its tests draw with librsvg.
+      - name: Install what the service is built and tested with
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends \
+            meson ninja-build gcc pkg-config libglib2.0-dev librsvg2-dev libcairo2-dev zlib1g-dev
       - name: Run the tests
         run: make test
       - name: Build the themes and the archive

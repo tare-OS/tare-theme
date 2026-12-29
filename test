@@ -106,12 +106,13 @@ cmp "$out/Tare-red/small/devices/drive-removable-media.svg" "$out/Tare-red/small
 [[ -L $out/Tare-red/small/mimetypes/application-zip.svg && ! -e $out/Tare-red/small/apps ]]
 pass 'the other names of a drawing, and the theme file'
 
-# The archive has the themes and the pointer, each with its licences, the folders script and its colours, and is the
-# same from one build to the next.
+# The archive has the themes and the pointer, each with its licences, the folders script and its colours, and the
+# source of the service that makes the icons of other apps, and is the same from one build to the next.
 archive=$out/tare-theme-$version.tar.gz
 mkdir "$dir/unpacked"
 tar -xzf "$archive" -C "$dir/unpacked"
-diff -u <(printf '%s\n' Tare Tare-{blue,green,orange,pink,purple,red,slate,teal,yellow} folders shades) <(LC_ALL=C ls "$dir/unpacked")
+diff -u <(printf '%s\n' Tare Tare-{blue,green,orange,pink,purple,red,slate,teal,yellow} folders service shades) <(LC_ALL=C ls "$dir/unpacked")
+diff -r service "$dir/unpacked/service"
 [[ -x $dir/unpacked/folders ]]
 cmp LICENSE "$dir/unpacked/Tare/LICENSE"
 cmp licenses/MPL-2.0.txt "$dir/unpacked/Tare-slate/licenses/MPL-2.0.txt"
@@ -120,6 +121,20 @@ before=$(sha256sum <"$archive")
 bash src/build "$out" >/dev/null
 [[ $(sha256sum <"$archive") == "$before" ]]
 pass 'the archive of a release'
+
+# The service, built from the archive as a distribution builds it, with its own tests. They need Meson, a C compiler
+# and the libraries it draws with. A computer without them goes on without this check and says so; the checks of a
+# change on GitHub have them, and there it is never passed over.
+if command -v meson >/dev/null && pkg-config --exists glib-2.0 gio-2.0 librsvg-2.0 cairo zlib; then
+	if ! { meson setup "$dir/service" "$dir/unpacked/service" && meson test -C "$dir/service" --print-errorlogs; } >"$dir/service.log" 2>&1; then
+		cat "$dir/service.log"
+		false
+	fi
+	pass 'the service that makes the icons of other apps'
+else
+	[[ -z ${CI:-} ]]
+	echo ' [ SKIP ] the service: Meson or the libraries it is built with are not here'
+fi
 
 # The pointer theme: Adwaita's 35 shapes and 16 older ones as Xcursor files, the other names of a shape as links,
 # none of them broken. It has no index.theme, which would put it in the lists of icon themes, where it has no icons.

@@ -1,0 +1,16 @@
+# Tare: runs tare-icons-sync.service when an app is installed or removed, by the system or by
+# Flatpak, for everyone or for this person alone.
+[Unit]
+Description=Apps that come and go, for their icons in Tare's colours
+Documentation=https://github.com/tare-OS/tare-theme
+ConditionUser=!@system
+
+[Path]
+PathChanged=/usr/share/applications
+PathChanged=/usr/local/share/applications
+PathChanged=/var/lib/flatpak/exports/share/applications
+PathChanged=%h/.local/share/applications
+PathChanged=%h/.local/share/flatpak/exports/share/applications
+
+[Install]
+WantedBy=graphical-session.target
