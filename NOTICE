@@ -1,22 +1,8 @@
 Tare theme: the drawings that are not under the MIT licence
 
-Tare's drawings, its pointer and its scripts are under the MIT licence in LICENSE, except the eight drawings below.
+Tare's drawings, its pointer and its scripts are under the MIT licence in LICENSE, except the six drawings below.
 Each is another project's app icon with changes, and stays under that project's licence. In this repository each is
 the file named here; in a built theme it is scalable/apps/ with the same file name, once in the theme of each accent.
-
-icons/apps/org.gnome.Epiphany.svg
-    The app icon of GNOME Web, from Epiphany: https://gitlab.gnome.org/GNOME/epiphany
-    Copyright the Epiphany contributors, who are named in Epiphany's source.
-    Licence: GNU General Public License, version 3 or, at your option, any later version (GPL-3.0-or-later).
-    The text is in licenses/GPL-3.0.txt.
-    Changed for Tare on 2026-12-22: its colours, and drawn smaller with a shadow under it.
-
-icons/apps/org.freedesktop.MalcontentControl.svg
-    The app icon of Parental Controls, from malcontent: https://gitlab.freedesktop.org/pwithnall/malcontent
-    Copyright 2015-2016 Richard Hughes, 2015-2016 Red Hat, Inc., 2018-2020 Endless Mobile, Inc.
-    Licence: GNU General Public License, version 2 or, at your option, any later version (GPL-2.0-or-later).
-    The text is in licenses/GPL-2.0.txt.
-    Changed for Tare on 2026-12-22: three of its lighter shades.
 
 icons/apps/libreoffice-writer.svg
 icons/apps/libreoffice-calc.svg
@@ -38,5 +24,5 @@ are, in these drawings as in every other.
 
 The SVG file is the source of each drawing. All come with no warranty, as their licences say.
 
-None of the three projects states a licence for its icons alone. The licence given here is the one of the whole
-project, as Debian's copyright file for its package (epiphany-browser, malcontent, libreoffice) records it.
+LibreOffice does not state a licence for its icons alone. The licence given here is the one of the whole project,
+as Debian's copyright file for its package (libreoffice) records it.

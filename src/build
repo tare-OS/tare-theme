@@ -58,7 +58,7 @@ while read -r accent base light dark _; do
 		fi
 	done <src/aliases
 	index_theme "$accent" >"$theme/index.theme"
-	# A theme carries the licences of its drawings: MIT, and the GPL of the two that NOTICE names.
+	# A theme carries the licences of its drawings: MIT, and the one of those that NOTICE names.
 	cp -R LICENSE NOTICE licenses "$theme/"
 done <src/shades
 cp src/folders src/shades "$out/"

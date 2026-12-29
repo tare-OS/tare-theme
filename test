@@ -17,7 +17,7 @@ bash src/build "$out" >/dev/null
 diff -u <(printf '%s\n' Tare-{blue,green,orange,pink,purple,red,slate,teal,yellow}) <(cd "$out" && LC_ALL=C ls -d Tare-*)
 # A theme has its own file, each drawing under its name, and each other name of one.
 diff -u <(cd "$out/Tare-teal" && find . -type f -o -type l | LC_ALL=C sort) <({
-	printf './%s\n' index.theme LICENSE NOTICE licenses/GPL-2.0.txt licenses/GPL-3.0.txt licenses/MPL-2.0.txt
+	printf './%s\n' index.theme LICENSE NOTICE licenses/MPL-2.0.txt
 	printf './scalable/%s\n' icons/*/*.svg | sed 's#/icons/#/#'
 	printf './%s\n' small/*/*.svg
 	sed 's#^\([^ ]*\) .*#./scalable/\1.svg#' src/aliases
@@ -34,14 +34,12 @@ pass 'nine themes with the same files'
 # A drawing that is not Tare's own says so, NOTICE names it and no other, and a theme has the text of each licence
 # that NOTICE gives.
 diff -u <(grep -l 'See NOTICE' icons/*/*.svg small/*/*.svg | LC_ALL=C sort) <(grep -oE '^(icons|small)/[^ ]+\.svg$' NOTICE | LC_ALL=C sort)
-[[ $(grep -c '^icons/' NOTICE) -eq 8 ]]
+[[ $(grep -c '^icons/' NOTICE) -eq 6 ]]
 while read -r text; do
 	cmp "$text" "$out/Tare-pink/$text"
 done < <(grep -oE 'licenses/[^ ]+\.txt' NOTICE)
 cmp NOTICE "$out/Tare-pink/NOTICE"
 cmp LICENSE "$out/Tare-pink/LICENSE"
-grep -q 'GPL-3.0-or-later' "$out/Tare-pink/scalable/apps/org.gnome.Epiphany.svg"
-grep -q 'GPL-2.0-or-later' "$out/Tare-pink/scalable/apps/org.freedesktop.MalcontentControl.svg"
 grep -q 'Mozilla Public License, v. 2.0' "$out/Tare-pink/scalable/apps/libreoffice-calc.svg"
 # LibreOffice's six keep the app's own colour on the corner of the page, whatever the accent is.
 grep -q '#78fc4e' "$out/Tare-pink/scalable/apps/libreoffice-calc.svg"
@@ -116,7 +114,7 @@ tar -xzf "$archive" -C "$dir/unpacked"
 diff -u <(printf '%s\n' Tare Tare-{blue,green,orange,pink,purple,red,slate,teal,yellow} folders shades) <(LC_ALL=C ls "$dir/unpacked")
 [[ -x $dir/unpacked/folders ]]
 cmp LICENSE "$dir/unpacked/Tare/LICENSE"
-cmp licenses/GPL-3.0.txt "$dir/unpacked/Tare-slate/licenses/GPL-3.0.txt"
+cmp licenses/MPL-2.0.txt "$dir/unpacked/Tare-slate/licenses/MPL-2.0.txt"
 cmp "$dir/unpacked/Tare-pink/scalable/apps/org.gnome.Software.svg" "$out/Tare-pink/scalable/apps/org.gnome.Software.svg"
 before=$(sha256sum <"$archive")
 bash src/build "$out" >/dev/null
