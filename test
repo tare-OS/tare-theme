@@ -113,6 +113,9 @@ mkdir "$dir/unpacked"
 tar -xzf "$archive" -C "$dir/unpacked"
 diff -u <(printf '%s\n' Tare Tare-{blue,green,orange,pink,purple,red,slate,teal,yellow} folders service shades) <(LC_ALL=C ls "$dir/unpacked")
 diff -r service "$dir/unpacked/service"
+# systemd makes a target wait for the services it wants, but for one that says it starts after the target. Without that
+# line, each login waits for the icons: the portals and all else that comes after the session would be late.
+grep -Fqx 'After=graphical-session.target' "$dir/unpacked/service/data/tare-icons-sync.service.in"
 [[ -x $dir/unpacked/folders ]]
 cmp LICENSE "$dir/unpacked/Tare/LICENSE"
 cmp licenses/MPL-2.0.txt "$dir/unpacked/Tare-slate/licenses/MPL-2.0.txt"
