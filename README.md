@@ -53,7 +53,7 @@ The pointer theme is called `Tare`. It is the same graphite with a light edge, w
 
 ## What is in it
 
-- **Apps:** GNOME's apps, LibreOffice, and others such as Transmission, GParted, Rhythmbox and Wine.
+- **Apps:** GNOME's apps, LibreOffice, and others such as Rhythmbox, dconf Editor and BudsLink.
 - **Files:** 90 kinds, from documents and archives to source code, e-books and disk images.
 - **Settings:** the categories of settings programs and menus, such as sound, displays, users and accessories.
 - **Devices and places:** 27 devices, USB drives, the recycle bin, networks and servers.
@@ -75,8 +75,8 @@ The pointer theme is called `Tare`. It is the same graphite with a light edge, w
 | USB drive | `drive-removable-media`, `drive-removable-media-usb`, `media-removable`, `drive-harddisk-usb` |
 | Recycle bin, empty and full | `user-trash`, `user-trash-full` |
 | 32 GNOME apps | Terminal, Text Editor, Calculator, Calendar, Clocks, Weather, Maps, Contacts, Image Viewer, Document Viewer, Video Player, Music, Disks, System Monitor, Screenshot, Help, Camera, Connections, Disk Usage Analyzer, Document Scanner, Archive Manager, Fonts, Logs, Passwords and Keys, Sound Recorder, Characters, Extensions, Tour, Tweaks, Evolution, Boxes and Decibels, each under its app's own name (`org.gnome.Calculator` and so on) |
-| 34 more apps | A web browser (`web-browser`), Bluetooth, Photos and Shotwell, Rhythmbox, Transmission, GParted, Synaptic, Builder, Sysprof, Calls, Backups, Notes, To Do, Podcasts, Dictionary, Documents, Books, chat, Usage, Power Statistics, dconf Editor, Ear Tag, Bazaar, BudsLink, Wine, the software updater, six games, and the multimedia and office groups. They are Tare's own drawings, not the apps' own logos |
-| 9 more from Yaru's list | The NVIDIA settings, Winetricks, a root terminal, startup programs (`session-properties`), GNOME Software's Create group and the four workspace switchers. They are Tare's own drawings too |
+| 29 more apps | A web browser (`web-browser`), Bluetooth, Photos and Shotwell, Rhythmbox, Builder, Sysprof, Calls, Backups, Notes, To Do, Podcasts, Dictionary, Documents, Books, chat, Usage, Power Statistics, dconf Editor, Ear Tag, BudsLink, the software updater, six games, and the multimedia and office groups. They are Tare's own drawings, not the apps' own logos |
+| 7 more from Yaru's list | A root terminal, startup programs (`session-properties`), GNOME Software's Create group and the four workspace switchers. They are Tare's own drawings too |
 | Yaru's other names | The names that Yaru, Ubuntu's theme, has for apps and kinds of file lead to Tare's drawing of the same thing: `calculator-app`, `htop`, `engrampa`, `text-enriched`, `rar` and so on |
 | LibreOffice's six apps | `libreoffice-writer`, `-calc`, `-impress`, `-draw`, `-math` and `-base`, and the names of the Flatpak (`org.libreoffice.LibreOffice.writer` and so on): LibreOffice's own icons with the page in graphite, the app's colour kept on its corner, under LibreOffice's licence and not Tare's (see [Licence](#licence)) |
 | GNOME Web and Parental Controls | `org.gnome.Epiphany`, `org.freedesktop.MalcontentControl`: the apps' own icons in Tare's colours, under the apps' licences and not Tare's (see [Licence](#licence)) |
