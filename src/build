@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # build [FOLDER]: makes Tare's icon themes in FOLDER (dist where none is given), one for each of GNOME's accent
-# colours, the pointer theme, and the archive of a release beside them, tare-theme-VERSION.tar.gz.
+# colours, the pointer theme, and the archive of a release beside them, tare-theme-VERSION.tar.gz. The archive also
+# has service/, the source of the service that makes the icons of apps the theme has no drawing for.
 #
 # The drawings in icons/ are drawn once, in brass, with three shades of it and no other colour but greys. A theme
 # is those drawings with the accent's three shades where the brass was, so the yellow theme is the drawings as
@@ -58,7 +59,7 @@ while read -r accent base light dark _; do
 		fi
 	done <src/aliases
 	index_theme "$accent" >"$theme/index.theme"
-	# A theme carries the licences of its drawings: MIT, and the GPL of the two that NOTICE names.
+	# A theme carries the licences of its drawings: MIT, and the one of those that NOTICE names.
 	cp -R LICENSE NOTICE licenses "$theme/"
 done <src/shades
 cp src/folders src/shades "$out/"
@@ -71,8 +72,13 @@ cp -a pointer "$out/Tare/cursors"
 cp -a pointer-scalable "$out/Tare/cursors_scalable"
 cp LICENSE "$out/Tare/"
 
+# The service that makes the icons of other apps goes in as its source: it is C, and whoever packages the theme
+# compiles it for their computers.
+rm -rf "$out/service"
+cp -R service "$out/service"
+
 # The same archive from the same files, whenever and wherever it is made.
 themes=("$out"/Tare-*)
 tar -C "$out" --sort=name --owner=0 --group=0 --numeric-owner --mtime="@${SOURCE_DATE_EPOCH:-0}" -cf - \
-	folders shades Tare "${themes[@]#"$out"/}" | gzip -n >"$out/tare-theme-$version.tar.gz"
+	folders shades service Tare "${themes[@]#"$out"/}" | gzip -n >"$out/tare-theme-$version.tar.gz"
 echo "build: $out/tare-theme-$version.tar.gz"

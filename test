@@ -17,7 +17,7 @@ bash src/build "$out" >/dev/null
 diff -u <(printf '%s\n' Tare-{blue,green,orange,pink,purple,red,slate,teal,yellow}) <(cd "$out" && LC_ALL=C ls -d Tare-*)
 # A theme has its own file, each drawing under its name, and each other name of one.
 diff -u <(cd "$out/Tare-teal" && find . -type f -o -type l | LC_ALL=C sort) <({
-	printf './%s\n' index.theme LICENSE NOTICE licenses/GPL-2.0.txt licenses/GPL-3.0.txt licenses/MPL-2.0.txt
+	printf './%s\n' index.theme LICENSE NOTICE licenses/MPL-2.0.txt
 	printf './scalable/%s\n' icons/*/*.svg | sed 's#/icons/#/#'
 	printf './%s\n' small/*/*.svg
 	sed 's#^\([^ ]*\) .*#./scalable/\1.svg#' src/aliases
@@ -34,14 +34,12 @@ pass 'nine themes with the same files'
 # A drawing that is not Tare's own says so, NOTICE names it and no other, and a theme has the text of each licence
 # that NOTICE gives.
 diff -u <(grep -l 'See NOTICE' icons/*/*.svg small/*/*.svg | LC_ALL=C sort) <(grep -oE '^(icons|small)/[^ ]+\.svg$' NOTICE | LC_ALL=C sort)
-[[ $(grep -c '^icons/' NOTICE) -eq 8 ]]
+[[ $(grep -c '^icons/' NOTICE) -eq 6 ]]
 while read -r text; do
 	cmp "$text" "$out/Tare-pink/$text"
 done < <(grep -oE 'licenses/[^ ]+\.txt' NOTICE)
 cmp NOTICE "$out/Tare-pink/NOTICE"
 cmp LICENSE "$out/Tare-pink/LICENSE"
-grep -q 'GPL-3.0-or-later' "$out/Tare-pink/scalable/apps/org.gnome.Epiphany.svg"
-grep -q 'GPL-2.0-or-later' "$out/Tare-pink/scalable/apps/org.freedesktop.MalcontentControl.svg"
 grep -q 'Mozilla Public License, v. 2.0' "$out/Tare-pink/scalable/apps/libreoffice-calc.svg"
 # LibreOffice's six keep the app's own colour on the corner of the page, whatever the accent is.
 grep -q '#78fc4e' "$out/Tare-pink/scalable/apps/libreoffice-calc.svg"
@@ -108,20 +106,35 @@ cmp "$out/Tare-red/small/devices/drive-removable-media.svg" "$out/Tare-red/small
 [[ -L $out/Tare-red/small/mimetypes/application-zip.svg && ! -e $out/Tare-red/small/apps ]]
 pass 'the other names of a drawing, and the theme file'
 
-# The archive has the themes and the pointer, each with its licences, the folders script and its colours, and is the
-# same from one build to the next.
+# The archive has the themes and the pointer, each with its licences, the folders script and its colours, and the
+# source of the service that makes the icons of other apps, and is the same from one build to the next.
 archive=$out/tare-theme-$version.tar.gz
 mkdir "$dir/unpacked"
 tar -xzf "$archive" -C "$dir/unpacked"
-diff -u <(printf '%s\n' Tare Tare-{blue,green,orange,pink,purple,red,slate,teal,yellow} folders shades) <(LC_ALL=C ls "$dir/unpacked")
+diff -u <(printf '%s\n' Tare Tare-{blue,green,orange,pink,purple,red,slate,teal,yellow} folders service shades) <(LC_ALL=C ls "$dir/unpacked")
+diff -r service "$dir/unpacked/service"
 [[ -x $dir/unpacked/folders ]]
 cmp LICENSE "$dir/unpacked/Tare/LICENSE"
-cmp licenses/GPL-3.0.txt "$dir/unpacked/Tare-slate/licenses/GPL-3.0.txt"
+cmp licenses/MPL-2.0.txt "$dir/unpacked/Tare-slate/licenses/MPL-2.0.txt"
 cmp "$dir/unpacked/Tare-pink/scalable/apps/org.gnome.Software.svg" "$out/Tare-pink/scalable/apps/org.gnome.Software.svg"
 before=$(sha256sum <"$archive")
 bash src/build "$out" >/dev/null
 [[ $(sha256sum <"$archive") == "$before" ]]
 pass 'the archive of a release'
+
+# The service, built from the archive as a distribution builds it, with its own tests. They need Meson, a C compiler
+# and the libraries it draws with. A computer without them goes on without this check and says so; the checks of a
+# change on GitHub have them, and there it is never passed over.
+if command -v meson >/dev/null && pkg-config --exists glib-2.0 gio-2.0 librsvg-2.0 cairo zlib; then
+	if ! { meson setup "$dir/service" "$dir/unpacked/service" && meson test -C "$dir/service" --print-errorlogs; } >"$dir/service.log" 2>&1; then
+		cat "$dir/service.log"
+		false
+	fi
+	pass 'the service that makes the icons of other apps'
+else
+	[[ -z ${CI:-} ]]
+	echo ' [ SKIP ] the service: Meson or the libraries it is built with are not here'
+fi
 
 # The pointer theme: Adwaita's 35 shapes and 16 older ones as Xcursor files, the other names of a shape as links,
 # none of them broken. It has no index.theme, which would put it in the lists of icon themes, where it has no icons.

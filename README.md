@@ -9,7 +9,7 @@ Graphite drawings with one colour, in each of GNOME's nine accents.</p>
 
 <a href="https://github.com/tare-OS/tare-theme/releases/latest"><img src="https://img.shields.io/github/v/release/tare-OS/tare-theme?style=flat-square" alt="Latest release"></a>
 <a href="https://github.com/tare-OS/tare-theme/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/tare-OS/tare-theme/ci.yml?branch=main&style=flat-square&label=CI" alt="CI status"></a>
-<a href="#licence"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square" alt="MIT license, except eight drawings"></a>
+<a href="#licence"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square" alt="MIT license, except six drawings"></a>
 
 <p>
 <a href="#installation"><b>Install</b></a> &nbsp;·&nbsp;
@@ -26,7 +26,7 @@ Graphite drawings with one colour, in each of GNOME's nine accents.</p>
 >
 > Tare Theme was developed with the help of generative AI, the drawings included. See [Use of AI](#use-of-ai).
 
-Tare Theme has icons for GNOME's apps and many others, for kinds of file, for devices and for the system's own signs. Any icon it does not have comes from Adwaita, GNOME's own theme.
+Tare Theme has icons for LibreOffice and some of GNOME's apps, for kinds of file, for devices and for the system's own signs. Any icon it does not have comes from Adwaita, GNOME's own theme.
 
 ## Nine accents
 
@@ -53,12 +53,13 @@ The pointer theme is called `Tare`. It is the same graphite with a light edge, w
 
 ## What is in it
 
-- **Apps:** GNOME's apps, LibreOffice, and others such as Transmission, GParted, Rhythmbox and Wine.
+- **Apps:** LibreOffice and 24 others, most of them GNOME's, such as Files, Settings, Terminal, Calendar and Maps.
 - **Files:** 90 kinds, from documents and archives to source code, e-books and disk images.
 - **Settings:** the categories of settings programs and menus, such as sound, displays, users and accessories.
-- **Devices and places:** 27 devices, USB drives, the recycle bin, networks and servers.
+- **Devices and places:** 26 devices, USB drives, the recycle bin, networks and servers.
 - **Small sizes:** files, devices and places are drawn a second time on a 16 by 16 grid, flat and simpler, so they stay clear in a list.
 - **Folders:** Adwaita's own drawings, in your accent's colour.
+- **Every other app:** a service that shows an installed app the theme has no drawing for with its own icon in the theme's colours. See [the icons of other apps](#the-icons-of-other-apps).
 - **Pointer:** 51 shapes, as SVG for GNOME 51 and later and as Xcursor files for X11 programs and older versions of GNOME.
 
 <details>
@@ -74,17 +75,15 @@ The pointer theme is called `Tare`. It is the same graphite with a light edge, w
 | LibreOffice | `tare-libreoffice`, the name Tare gives LibreOffice's launcher, and LibreOffice's own names for it: `libreoffice-startcenter`, `libreoffice-main` and the Flatpak's `org.libreoffice.LibreOffice` |
 | USB drive | `drive-removable-media`, `drive-removable-media-usb`, `media-removable`, `drive-harddisk-usb` |
 | Recycle bin, empty and full | `user-trash`, `user-trash-full` |
-| 32 GNOME apps | Terminal, Text Editor, Calculator, Calendar, Clocks, Weather, Maps, Contacts, Image Viewer, Document Viewer, Video Player, Music, Disks, System Monitor, Screenshot, Help, Camera, Connections, Disk Usage Analyzer, Document Scanner, Archive Manager, Fonts, Logs, Passwords and Keys, Sound Recorder, Characters, Extensions, Tour, Tweaks, Evolution, Boxes and Decibels, each under its app's own name (`org.gnome.Calculator` and so on) |
-| 35 more apps | A web browser (`web-browser`), Bluetooth, Photos and Shotwell, Rhythmbox, Transmission, GParted, Synaptic, Builder, Sysprof, Calls, Backups, Notes, To Do, Podcasts, Dictionary, Documents, Books, chat, Usage, Power Statistics, dconf Editor, Ear Tag, Bazaar, BudsLink, Wine, the software updater and software sources, six games, and the multimedia and office groups. They are Tare's own drawings, not the apps' own logos |
-| 14 more from Yaru's list | Snap Store and App Center (`snap-store`), the NVIDIA settings, Winetricks, the USB creator, the system installer (`ubiquity`), Livepatch, crash reports (`apport`), a root terminal, startup programs (`session-properties`), GNOME Software's Create group and the four workspace switchers. They are Tare's own drawings too |
-| Yaru's other names | The names that Yaru, Ubuntu's theme, has for apps and kinds of file lead to Tare's drawing of the same thing: `calculator-app`, `htop`, `engrampa`, `text-enriched`, `rar` and so on |
+| 12 GNOME apps | Terminal, Text Editor, Calendar, Weather, Maps, Music, Document Scanner, Sound Recorder, Extensions, Tweaks, Evolution and Boxes, each under its app's own name (`org.gnome.Calendar` and so on) |
+| 8 more apps | Rhythmbox, Calls, Notes, To Do, Podcasts, Power Statistics, dconf Editor and Ear Tag. They are Tare's own drawings, not the apps' own logos |
+| Yaru's other names | The names that Yaru, Ubuntu's theme, has for apps and kinds of file lead to Tare's drawing of the same thing: `calendar-app`, `terminal-app`, `mail-app`, `text-enriched`, `rar` and so on |
 | LibreOffice's six apps | `libreoffice-writer`, `-calc`, `-impress`, `-draw`, `-math` and `-base`, and the names of the Flatpak (`org.libreoffice.LibreOffice.writer` and so on): LibreOffice's own icons with the page in graphite, the app's colour kept on its corner, under LibreOffice's licence and not Tare's (see [Licence](#licence)) |
-| GNOME Web and Parental Controls | `org.gnome.Epiphany`, `org.freedesktop.MalcontentControl`: the apps' own icons in Tare's colours, under the apps' licences and not Tare's (see [Licence](#licence)) |
 | GNOME Software's components | `system-component-addon`, `-application`, `-codecs`, `-driver`, `-firmware`, `-input-sources`, `-language`, `-os-updates` and `-runtime` |
 | Settings and menu categories | Sound, displays, wallpaper, screen saver, screen lock, colour, accessibility, keyboard shortcuts, online accounts, users, sharing, power, date and time, fonts, language and the rest, under the names older settings programs and menus ask for (`preferences-system-sound`, `applications-accessories` and so on). GNOME's own Settings shows symbolic icons, which are Adwaita's |
 | Tare's mark | `start-here`, `distributor-logo` |
 | 90 kinds of file | Adwaita's names (`text-x-generic`, `x-office-spreadsheet`, `audio-x-generic` and so on), `application-pdf`, and 63 more under the names of their types: archives, disc images, e-books, torrents, encrypted files and keys, calendars, databases, source code, data files (JSON, YAML, XML), Markdown, style sheets, build files, patches, translations, launchers, e-mails, feeds, subtitles, themes, colour profiles, virtual disks, vector and layered images, game ROMs, Windows programs, Debian, Flatpak, Snap and Android packages, logs, playlists, MIDI, sheet music, audio projects, map data, PostScript, Publisher, formulas, Java archives, web links, 3D printer files and files of an unknown kind. Six audio formats (MP3, FLAC, OGG, WAV, WMA and M4A) and eleven office formats (those of Word, Excel, PowerPoint, Access and Hangul, and six of OpenDocument) each have a drawing with the name of the format on it |
-| 27 devices | Adwaita's names (`computer`, `drive-harddisk`, `printer`, `input-keyboard`, `phone` and so on), and `computer-laptop`, `drive-harddisk-solidstate`, `audio-speakers`, `network-wired`, `media-floppy` and `multimedia-player` |
+| 26 devices | Adwaita's names (`computer`, `drive-harddisk`, `printer`, `input-mouse`, `phone` and so on), and `computer-laptop`, `drive-harddisk-solidstate`, `audio-speakers`, `network-wired`, `media-floppy` and `multimedia-player` |
 | Network and server | `network-workgroup`, `preferences-system-network`, `network-server` |
 | Signs | `dialog-error`, `dialog-warning`, `dialog-information`, `dialog-question`, the picture of a user who has none (`avatar-default`) and of an image that is missing (`image-missing`) |
 | Pointer | The theme `Tare`: the 35 shapes of Adwaita's pointer under the same names, 16 more that older programs ask for (pencil, colour picker, single arrows, tees, corners), and 99 other names for them, the old X11, Qt and KDE ones included. Each is there as SVG, which GNOME 51 and later draw, and as an Xcursor file, for X11 programs and older versions of GNOME |
@@ -93,6 +92,28 @@ The pointer theme is called `Tare`. It is the same graphite with a light edge, w
 
 </details>
 <br>
+
+## The icons of other apps
+
+The theme draws a few apps by hand. Every other app you have installed keeps its own icon, which a small service shows in the theme's colours: the largest part of the icon becomes graphite, one smaller part takes your accent, and the rest becomes greys. An icon of one colour becomes a sign in your accent on a graphite tile.
+
+- **Your apps:** when you log in, and when an app is installed or removed, it writes the icon of each app into your own folder of the theme, `~/.local/share/icons/Tare-ACCENT/scalable/apps`, in all nine accents. A name the theme draws by hand is left to the theme, and so is a picture you put in that folder yourself.
+- **Apps you have not installed:** a store shows them with the pictures of its catalogue, which the service does not touch.
+- **Without it:** nothing breaks. Apps the theme does not draw show their own icons as they are.
+
+It runs as you, with no rights of its own. `tare-icons --remove` takes away every icon it wrote and nothing else.
+
+The release's archive has its source in `service/`: it is C, and whoever packages the theme compiles it. Tare does. On another desktop it is one more step after the [installation](#installation), and needs Meson, a C compiler and the development files of GLib, librsvg, cairo and zlib:
+
+```bash
+meson setup ~/.cache/tare-icons-build ~/.local/share/icons/service \
+  --prefix="$HOME/.local" -Dshades="$HOME/.local/share/icons/shades"
+meson install -C ~/.cache/tare-icons-build
+systemctl --user daemon-reload
+systemctl --user enable --now tare-icons-sync.path tare-icons-sync.service
+```
+
+To take it away again, run `~/.local/libexec/tare/tare-icons --remove`, turn the two units off with `systemctl --user disable --now`, and delete `~/.local/libexec/tare` and the two `tare-icons-sync` units in `~/.local/lib/systemd/user`.
 
 ## Installation
 
@@ -140,7 +161,7 @@ gsettings reset org.gnome.desktop.interface icon-theme
 gsettings reset org.gnome.desktop.interface cursor-theme
 ```
 
-Then delete what the release put in `~/.local/share/icons`: the folder `Tare`, the nine folders `Tare-blue` to `Tare-yellow`, and the files `folders` and `shades`. If you made the link for X11 programs, delete `~/.icons/Tare` too.
+Then delete what the release put in `~/.local/share/icons`: the folder `Tare`, the nine folders `Tare-blue` to `Tare-yellow`, the folder `service`, and the files `folders` and `shades`. If you made the link for X11 programs, delete `~/.icons/Tare` too.
 
 </details>
 <br>
@@ -162,7 +183,7 @@ Everything is done with `make` from the project folder:
 | `make check` | Lint the scripts (shellcheck, shfmt) |
 | `make help` | List these commands |
 
-The build needs bash, sed and tar, and nothing else.
+The build needs bash, sed and tar, and nothing else. The service is the one part that is compiled: its tests are part of `make test` where Meson, a C compiler, and the development files of GLib, librsvg, cairo and zlib are installed, and are passed over where they are not.
 
 | Path | What it has |
 | --- | --- |
@@ -171,6 +192,7 @@ The build needs bash, sed and tar, and nothing else.
 | `src/shades` | For each accent, the three colours that take the place of the brass, and the five that take the place of Adwaita's blues in the folders |
 | `src/aliases` | The other names a drawing is installed under: older names of the same app, and the file types that share a drawing |
 | `src/pointer` | The script that draws the pointer |
+| `service/` | The service that shows other apps' icons in the theme's colours, in C: `recolour.c` sorts an icon into its parts and paints them, `picture.c` reads and writes the pictures, `sync.c` keeps the icons of installed apps, and `tests/` checks each |
 | `pointer/`, `pointer-scalable/` | The pointer as Xcursor files and as SVG, as `src/pointer` drew them |
 | `media/` | The pictures on this page. The build does not use them |
 
@@ -214,15 +236,13 @@ Tare Theme is maintained by [@mordilloSan](https://github.com/mordilloSan). GNOM
 
 ## Licence
 
-Tare Theme is under the [MIT License](LICENSE), except eight drawings. These are the apps' own icons in other colours, and stay under the apps' licences:
+Tare Theme is under the [MIT License](LICENSE), except six drawings. These are LibreOffice's own icons in other colours, and stay under LibreOffice's licence:
 
 | Icon | Licence |
 | --- | --- |
-| GNOME Web | GPL-3.0-or-later |
-| Parental Controls | GPL-2.0-or-later |
 | LibreOffice Writer, Calc, Impress, Draw, Math and Base | MPL-2.0 |
 
-[NOTICE](NOTICE) names the eight files, where they come from and what was changed, and the texts are in [licenses/](licenses/). Each icon theme of a release has `LICENSE`, `NOTICE` and `licenses/` in it.
+[NOTICE](NOTICE) names the six files, where they come from and what was changed, and the text is in [licenses/](licenses/). Each icon theme of a release has `LICENSE`, `NOTICE` and `licenses/` in it.
 
 The folders that `folders` makes on your computer are copies of Adwaita's drawings and stay under Adwaita's licence. LibreOffice is a trademark of The Document Foundation, which Tare is not part of.
 

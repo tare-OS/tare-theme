@@ -1,0 +1,4 @@
+option('shades', type : 'string', value : '/usr/share/tare/icons/shades',
+  description : 'The file the installed theme keeps the shades of its accents in')
+option('systemduserunitdir', type : 'string', value : 'lib/systemd/user',
+  description : 'Where systemd reads the units of every person from, under the prefix')
