@@ -85,7 +85,6 @@ apps/org.gnome.Rhythmbox apps/rhythmbox
 apps/org.gnome.Rhythmbox3 apps/rhythmbox
 apps/applets-screenshooter apps/org.gnome.Screenshot
 apps/gnome-screenshot apps/org.gnome.Screenshot
-apps/software-properties-gtk apps/software-properties
 apps/software-updater apps/system-software-update
 apps/update-manager apps/system-software-update
 apps/update-notifier apps/system-software-update
@@ -315,7 +314,6 @@ apps/io.missioncenter.MissionCenter apps/org.gnome.SystemMonitor
 apps/ebook-reader-app apps/org.gnome.Books
 apps/org.gnome.Software.Learn apps/org.gnome.Books
 apps/address-book-app apps/org.gnome.Contacts
-apps/app-center apps/snap-store
 apps/backups-app apps/org.gnome.DejaDup
 apps/builder-app apps/org.gnome.Builder
 apps/org.gnome.Software.Develop apps/org.gnome.Builder
@@ -333,7 +331,6 @@ apps/documents-app apps/org.gnome.Documents
 apps/docviewer-app apps/org.gnome.Papers
 apps/atril apps/org.gnome.Papers
 apps/user-bookmarks apps/org.gnome.Papers
-apps/error-app apps/apport
 apps/extensions apps/org.gnome.Extensions
 apps/engrampa apps/org.gnome.FileRoller
 apps/filemanager-app apps/org.gnome.Nautilus
