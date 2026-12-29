@@ -3,6 +3,8 @@
 [Unit]
 Description=The icons of the apps here in Tare's colours
 Documentation=https://github.com/tare-OS/tare-theme
+# Without this the session itself would wait for the icons at each login, and the portals with it.
+After=graphical-session.target
 ConditionUser=!@system
 
 [Service]
