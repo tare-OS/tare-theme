@@ -103,7 +103,7 @@ The theme draws a few apps by hand. Every other app you have installed keeps its
 
 It runs as you, with no rights of its own. `tare-icons --remove` takes away every icon it wrote and nothing else.
 
-The release's archive has its source in `service/`: it is C, and whoever packages the theme compiles it. Tare does. On another desktop it is one more step after the [installation](#installation), and needs Meson, a C compiler and the development files of GLib, librsvg, cairo and zlib:
+The release's archive has its source in `service/`: it is C, and whoever packages the theme compiles it. Tare does. The service's Debian packaging is there too, in `service/debian/`, for the package `tare-icons`. On another desktop it is one more step after the [installation](#installation), and needs Meson, a C compiler and the development files of GLib, librsvg, cairo and zlib:
 
 ```bash
 meson setup ~/.cache/tare-icons-build ~/.local/share/icons/service \
@@ -192,7 +192,7 @@ The build needs bash, sed and tar, and nothing else. The service is the one part
 | `src/shades` | For each accent, the three colours that take the place of the brass, and the five that take the place of Adwaita's blues in the folders |
 | `src/aliases` | The other names a drawing is installed under: older names of the same app, and the file types that share a drawing |
 | `src/pointer` | The script that draws the pointer |
-| `service/` | The service that shows other apps' icons in the theme's colours, in C: `recolour.c` sorts an icon into its parts and paints them, `picture.c` reads and writes the pictures, `sync.c` keeps the icons of installed apps, and `tests/` checks each |
+| `service/` | The service that shows other apps' icons in the theme's colours, in C: `recolour.c` sorts an icon into its parts and paints them, `picture.c` reads and writes the pictures, `sync.c` keeps the icons of installed apps, `tests/` checks each, and `debian/` is its Debian packaging, as the package `tare-icons` |
 | `pointer/`, `pointer-scalable/` | The pointer as Xcursor files and as SVG, as `src/pointer` drew them |
 | `media/` | The pictures on this page. The build does not use them |
 
